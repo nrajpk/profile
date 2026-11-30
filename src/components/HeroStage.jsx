@@ -78,8 +78,8 @@ export default function HeroStage({ name, title, location, builds = 21 }) {
         </h1>
 
         <p className="mt-8 text-lg md:text-xl text-stone-600 max-w-xl leading-relaxed">
-          Ten years of marketing, now building the systems growth runs on: pipelines, CRM logic,
-          qualification and reporting that hold up in production.
+          Ten years of digital marketing, now leading websites, search, CRM and analytics, and
+          building the AI and automation that run behind them.
         </p>
 
         <p className="mt-5 text-sm text-stone-600 max-w-xl leading-relaxed">
@@ -94,7 +94,7 @@ export default function HeroStage({ name, title, location, builds = 21 }) {
             See the built work <ArrowUpRight size={16} aria-hidden="true" />
           </a>
           <a href="/cv" className="link-arrow">
-            One-page CV <ArrowUpRight size={14} aria-hidden="true" />
+            Read the CV <ArrowUpRight size={14} aria-hidden="true" />
           </a>
         </div>
       </div>

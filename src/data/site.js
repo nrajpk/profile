@@ -2,9 +2,19 @@
 // structured data and the CV. Change it here only.
 export const person = {
   name: 'Nikhil Raj PK',
-  title: 'Growth Engineer',
+  title: 'Digital Platforms & Discoverability',
   summary:
-    'Ten years of marketing on a computer science degree, now building the systems growth runs on: pipelines, CRM logic, qualification and reporting that hold up in production.',
+    'Ten years of digital marketing on a computer science degree. I lead websites, search, CRM and analytics, and build the AI and automation that run behind them.',
+};
+
+// How the CV introduces him: the headline and profile from the CV he
+// submits with applications, so /cv and that PDF match.
+export const cvIntro = {
+  headline: person.title,
+  focus: ['SEO', 'MarTech & CRM', 'Analytics', 'AI & Automation'],
+  kicker: 'Digital Platforms · Search & Discoverability · MarTech',
+  summary:
+    'Digital platforms and MarTech professional with 10 years across website management, search, CRM and performance marketing in the UAE and international markets. I lead website re-platforming, UX and conversion optimisation, technical SEO, structured data and hreflang for multilingual sites (Ahrefs, SEMrush, Screaming Frog, Search Console), analytics and tracking (Google Analytics, GTM, Power BI), and custom CRM builds as Product Owner. Hands-on with AI and automation, from Python and API data workflows to AI-generated content, with a strong interest in how AI-powered search is changing the way people discover brands and destinations.',
 };
 
 // The downloadable CV, rendered from /cv by `npm run cv:pdf`.
@@ -16,7 +26,7 @@ export const nav = [
   { name: 'Lab', href: '/lab', note: 'Production patterns, rebuilt in the open' },
   { name: 'Interface', href: '/interface', note: 'Visual trust, engineered for action' },
   { name: 'About', href: '/about', note: 'A marketing path with a technical base' },
-  { name: 'CV', href: '/cv', note: 'One page, printable' },
+  { name: 'CV', href: '/cv', note: 'Two pages, printable' },
 ];
 
 export const contact = {

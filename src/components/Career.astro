@@ -19,7 +19,11 @@ import { roles } from '../data/career.js';
           {job.highlights.map((point) => (
             <li class="grid grid-cols-[0.75rem_1fr] gap-3 text-stone-700 leading-relaxed">
               <span class="mt-2.5 h-1.5 w-1.5 rounded-full bg-zapier" aria-hidden="true"></span>
-              <span>{point}</span>
+              <span>
+                <strong class="font-semibold text-stone-900">
+                  {point.href ? <a href={point.href} class="underline decoration-stone-300 underline-offset-4 hover:text-zapier-ink">{point.lead}</a> : point.lead}:
+                </strong>{' '}{point.text}
+              </span>
             </li>
           ))}
         </ul>

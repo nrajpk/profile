@@ -17,9 +17,9 @@ const EnrichmentDemo = () => {
   return (
     <div className="bg-stone-900 p-4 rounded-xl font-mono text-[11px] mt-4 border border-stone-800 text-stone-300">
       <div className="flex justify-between items-center mb-3">
-        <span className="text-stone-300 uppercase tracking-tight">
+        <code className="text-stone-300">
           enrichment_waterfall.py
-        </span>
+        </code>
         <button
           onClick={() => setActive(!active)}
           className="h-8 w-8 -m-2 flex items-center justify-center text-zapier hover:text-white transition-colors"
@@ -57,9 +57,9 @@ const EnrichmentDemo = () => {
 };
 
 const SignalHarvesterDemo = () => (
-  <div className="mt-4 p-4 border border-dashed border-stone-200 rounded-xl font-mono text-[11px] text-stone-600 uppercase tracking-[0.12em] bg-white">
-    <div className="flex items-center gap-2 mb-3">
-      <ScanSearch size={12} className="text-zapier" />
+  <div className="mt-4 p-4 border border-dashed border-stone-200 rounded-xl text-xs text-stone-600 bg-white">
+    <div className="flex items-center gap-2 mb-3 font-semibold">
+      <ScanSearch size={12} className="text-zapier" aria-hidden="true" />
       Public signal monitor
     </div>
     <div className="space-y-2">
@@ -68,7 +68,7 @@ const SignalHarvesterDemo = () => (
           key={item}
           className="flex justify-between border-b border-stone-100 pb-1"
         >
-          <span>{item}</span>
+          <code className="font-mono">{item}</code>
           <span className="text-stone-500">queued</span>
         </div>
       ))}
@@ -77,14 +77,14 @@ const SignalHarvesterDemo = () => (
 );
 
 const RouterDemo = () => (
-  <div className="mt-4 p-4 bg-stone-900 rounded-xl border border-stone-800 font-mono text-[11px] text-stone-300">
+  <div className="mt-4 p-4 bg-stone-900 rounded-xl border border-stone-800 text-xs text-stone-300">
     <div className="flex items-center gap-2 mb-3">
       <div className="px-1.5 py-0.5 bg-zapier-ink text-on-accent rounded">
-        WEBHOOK
+        Webhook
       </div>
       <span className="text-stone-300" aria-hidden="true">→</span>
-      <span className="text-white font-bold uppercase tracking-tight">
-        Slack Alert
+      <span className="text-white font-bold">
+        Slack alert
       </span>
     </div>
     <div className="space-y-2">
@@ -97,7 +97,7 @@ const RouterDemo = () => (
           className="h-full bg-zapier"
         />
       </div>
-      <div className="flex justify-between text-stone-300 uppercase tracking-wider">
+      <div className="flex justify-between text-stone-300">
         <span>Lead parsed</span>
         <span>route: gcc</span>
       </div>
@@ -109,14 +109,14 @@ const ScoringDemo = () => {
   const [active, setActive] = useState("score");
 
   return (
-    <div className="mt-4 p-4 bg-stone-50 rounded-xl border border-stone-200 font-mono text-[11px]">
+    <div className="mt-4 p-4 bg-stone-50 rounded-xl border border-stone-200 text-xs">
       <div className="flex gap-2 mb-3">
         {["score", "rules"].map((tab) => (
           <button
             key={tab}
             onClick={() => setActive(tab)}
             type="button"
-            className={`px-2 py-1 rounded uppercase font-bold ${
+            className={`px-2 py-1 rounded font-bold ${
               active === tab
                 ? "bg-stone-900 text-white"
                 : "bg-white text-stone-600 border border-stone-200"
@@ -134,17 +134,17 @@ const ScoringDemo = () => {
           exit={{ opacity: 0, y: -4 }}
         >
           {active === "score" ? (
-            <div className="text-stone-600 leading-relaxed">
+            <code className="block font-mono text-[11px] text-stone-600 leading-relaxed">
               &#123; "fit_score": 78,
               <br />
               "reason": "fleet and procurement signal present" &#125;
-            </div>
+            </code>
           ) : (
-            <div className="text-stone-600 leading-relaxed">
+            <code className="block font-mono text-[11px] text-stone-600 leading-relaxed">
               rules: title_match, market_fit,
               <br />
               public_signal, exclusion_filter
-            </div>
+            </code>
           )}
         </motion.div>
       </AnimatePresence>
@@ -158,7 +158,7 @@ const labProjects = [
   {
     id: "enrichment-waterfall",
     title: "Enrichment Waterfall",
-    desc: "Fills in missing contact data by trying one provider, then falling back to the next — so incomplete records get completed and you only pay for lookups that work.",
+    desc: "Fills in missing contact data by trying one provider, then falling back to the next, so incomplete records get completed and you only pay for lookups that work.",
     productionNote: "Runs in production as the enrichment stage of the outbound pipeline.",
     productionHref: "/work/b2g-gtm-pipeline",
     rebuild: "Public rebuild in progress",
@@ -169,7 +169,7 @@ const labProjects = [
   {
     id: "procurement-signal-harvester",
     title: "Procurement Signal Harvester",
-    desc: "Watches public procurement and tender sources, and turns announcements into structured, CRM-ready records — instead of someone finding them by accident.",
+    desc: "Watches public procurement and tender sources, and turns announcements into structured, CRM-ready records, instead of someone finding them by accident.",
     productionNote: "Runs in production as automated tender discovery inside the CRM.",
     productionHref: "/work/crm-product-ownership",
     rebuild: "Public rebuild in progress",
@@ -180,7 +180,7 @@ const labProjects = [
   {
     id: "inbound-signal-router",
     title: "Inbound Signal Router",
-    desc: "Takes an incoming lead, applies routing rules to decide who owns it, updates the CRM and alerts the team — in seconds, not next-morning.",
+    desc: "Takes an incoming lead, applies routing rules to decide who owns it, updates the CRM and alerts the team in seconds, not the next morning.",
     productionNote: "The same event-driven pattern powers the production approval-to-send flow.",
     productionHref: "/work/b2g-gtm-pipeline",
     rebuild: "Public rebuild queued",
@@ -191,7 +191,7 @@ const labProjects = [
   {
     id: "llm-account-qualification",
     title: "LLM Account Qualification",
-    desc: "Scores a company against a written ideal-customer profile and returns structured JSON with its reasoning. A human still makes the final call — by design.",
+    desc: "Scores a company against a written ideal-customer profile and returns structured JSON with its reasoning. A human still makes the final call, by design.",
     productionNote: "Runs in production as the AI qualification stage of the lead pipeline.",
     productionHref: "/work/b2g-gtm-pipeline",
     rebuild: "Public rebuild queued",
@@ -203,14 +203,14 @@ const labProjects = [
 
 const LabProjectCard = ({ project }) => (
   <div
-    className="p-7 md:p-9 bg-white border border-stone-200 flex flex-col justify-between group hover:border-zapier transition-colors duration-500"
+    className="p-7 md:p-9 bg-white border border-stone-200 flex flex-col justify-between"
   >
     <div>
       <div className="flex justify-between items-start mb-7">
-        <div className="w-10 h-10 rounded-2xl flex items-center justify-center border bg-paper text-stone-400 group-hover:text-zapier border-stone-100 transition-colors">
+        <div className="w-10 h-10 rounded-2xl flex items-center justify-center border bg-paper text-stone-400 border-stone-100">
           {project.icon}
         </div>
-        <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold uppercase tracking-[0.14em] bg-stone-100 text-stone-600">
+        <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-stone-100 text-stone-600">
           {project.rebuild}
         </span>
       </div>
@@ -230,13 +230,13 @@ const LabProjectCard = ({ project }) => (
       {project.demo}
     </div>
 
-    <div className="mt-8 pt-6 border-t border-stone-50 flex flex-wrap justify-between items-center text-[11px] font-mono font-bold uppercase tracking-wider gap-x-4 gap-y-2">
+    <div className="mt-8 pt-6 border-t border-stone-50 flex flex-wrap justify-between items-center text-xs font-semibold gap-x-4 gap-y-2">
       <span className="text-stone-600">{project.tech}</span>
       <a
         href={project.productionHref}
-        className="whitespace-nowrap inline-flex items-center gap-1 py-2 text-stone-600 hover:text-zapier-ink group-hover:text-zapier-ink transition-colors"
+        className="whitespace-nowrap inline-flex items-center gap-1 py-2 text-stone-600 hover:text-zapier-ink transition-colors"
       >
-        Production version <ArrowUpRight size={11} />
+        Production version <ArrowUpRight size={12} aria-hidden="true" />
       </a>
     </div>
   </div>

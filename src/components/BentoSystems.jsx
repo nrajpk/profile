@@ -9,7 +9,8 @@ import {
   ChevronRight,
   ShieldCheck,
   Database,
-  Radar
+  Radar,
+  ArrowUpRight
 } from "lucide-react";
 
 export default function BentoSystems() {
@@ -24,8 +25,8 @@ export default function BentoSystems() {
       title: "Data becomes useful only after it is cleaned, shaped and routed.",
       desc: "I focus on the layer before campaigns and CRM handoffs: public signals, CSV/JSON structure, source normalization, enrichment prep and data hygiene.",
       stats: [
-        { value: "CSV / JSON", label: "Data Shape", icon: <Database className="w-5 h-5" /> },
-        { value: "Clean Records", label: "Output State", icon: <Target className="w-5 h-5" /> }
+        { value: "CSV / JSON", label: "Data shape", icon: <Database className="w-5 h-5" /> },
+        { value: "Clean Records", label: "Output state", icon: <Target className="w-5 h-5" /> }
       ],
       insights: [
         {
@@ -43,8 +44,8 @@ export default function BentoSystems() {
       title: "Automation is useful only when the handoffs are clear.",
       desc: "The strongest systems are not magic. They use clear triggers, routing rules, webhook-style inputs, status checks and human review where judgment still matters.",
       stats: [
-        { value: "Webhooks", label: "Trigger Layer", icon: <Workflow className="w-5 h-5" /> },
-        { value: "Rules", label: "Control Layer", icon: <ShieldCheck className="w-5 h-5" /> }
+        { value: "Webhooks", label: "Trigger layer", icon: <Workflow className="w-5 h-5" /> },
+        { value: "Rules", label: "Control layer", icon: <ShieldCheck className="w-5 h-5" /> }
       ],
       insights: [
         {
@@ -62,8 +63,8 @@ export default function BentoSystems() {
       title: "Marketing systems have to reflect how revenue actually moves.",
       desc: "Campaign work becomes stronger when CRM stages, assignment rules, lead scoring, tracking events and reporting views mirror the real buying process.",
       stats: [
-        { value: "CRM Ready", label: "Pipeline State", icon: <Radar className="w-5 h-5" /> },
-        { value: "Reviewable", label: "Decision State", icon: <TrendingUp className="w-5 h-5" /> }
+        { value: "CRM Ready", label: "Pipeline state", icon: <Radar className="w-5 h-5" /> },
+        { value: "Reviewable", label: "Decision state", icon: <TrendingUp className="w-5 h-5" /> }
       ],
       insights: [
         {
@@ -97,15 +98,12 @@ export default function BentoSystems() {
     <section id="expertise" className="py-24 md:py-32 border-y border-stone-200">
       <div className="max-w-7xl mx-auto px-5 md:px-8 mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div>
-          <span className="kicker mb-6">
-            Core Systems
-          </span>
           <h2 className="text-4xl md:text-6xl font-normal tracking-tight text-stone-900 italic font-serif">
             The operating layer.
           </h2>
         </div>
         <p className="max-w-md text-stone-600 leading-relaxed">
-          Three lenses on the same job — data, automation, and revenue. Switch between them to see how I approach each layer.
+          Three lenses on the same job: data, automation, and revenue. Switch between them to see how I approach each layer.
         </p>
       </div>
 
@@ -118,9 +116,6 @@ export default function BentoSystems() {
       >
         <div className="md:col-span-8 md:row-span-2 p-8 md:p-10 bg-white border border-stone-200 flex flex-col justify-between relative overflow-hidden group">
           <div className="relative z-10">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-zapier-ink mb-5 block">
-              Marketing Ops / GTM Systems
-            </span>
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={view}
@@ -139,14 +134,14 @@ export default function BentoSystems() {
             </AnimatePresence>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] font-bold uppercase relative z-10 pt-8 md:pt-0" role="group" aria-label="Lens">
+          <div className="flex flex-wrap items-center gap-3 text-sm font-semibold relative z-10 pt-8 md:pt-0" role="group" aria-label="Lens">
             {Object.keys(content).map((item) => (
               <button
                 key={item}
                 type="button"
                 onClick={() => setView(item)}
                 aria-pressed={view === item}
-                className={`px-6 py-3 rounded-full transition-all duration-500 border ${
+                className={`px-6 py-3 rounded-full transition-colors duration-500 border ${
                   view === item
                     ? "bg-stone-900 text-white border-stone-900"
                     : "bg-paper text-stone-600 border-stone-300 hover:border-stone-500"
@@ -172,7 +167,7 @@ export default function BentoSystems() {
                 <p className="text-5xl md:text-6xl font-normal tracking-tight italic font-serif leading-none">
                   {active.stats[statIndex].value}
                 </p>
-                <p className="font-mono text-[11px] uppercase tracking-wider text-stone-300 mt-2 font-bold">
+                <p className="text-sm text-stone-300 mt-2 font-semibold">
                   {active.stats[statIndex].label}
                 </p>
               </div>
@@ -206,12 +201,12 @@ export default function BentoSystems() {
               className="h-full flex flex-col justify-between"
             >
               <span className="flex justify-between items-center">
-                <span className="h-1.5 w-1.5 rounded-full bg-zapier animate-pulse" aria-hidden="true" />
+                <span aria-hidden="true" />
                 <ChevronRight className="w-4 h-4 text-stone-500 group-hover:text-stone-900 transition-colors" aria-hidden="true" />
               </span>
               <span className="block">
-                <span className="block text-xs font-semibold text-stone-600 uppercase tracking-[0.2em] mb-3">
-                  Technical Insight
+                <span className="block text-sm font-semibold text-stone-600 mb-3">
+                  Technical insight
                 </span>
                 <span className="block font-serif text-3xl leading-none text-stone-900 mb-3">
                   {active.insights[statIndex].title}
@@ -227,7 +222,7 @@ export default function BentoSystems() {
 
       <div className="max-w-7xl mx-auto px-5 md:px-8 mt-8 text-center md:text-left">
         <a href="/work" className="link-arrow">
-          See how these run in production →
+          See how these run in production <ArrowUpRight size={14} aria-hidden="true" />
         </a>
       </div>
     </section>

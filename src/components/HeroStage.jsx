@@ -71,9 +71,9 @@ export default function HeroStage({ name, title, location, builds = 21 }) {
           <span className="display block text-stone-900 lg:text-[clamp(3.5rem,5.5vw,5.25rem)]">
             Marketing instinct.{" "}
             <br />
-            <span className="text-zapier">Engineering</span> discipline.{" "}
+            Engineering discipline.{" "}
             <br />
-            <span className="italic text-quiet">Live systems.</span>
+            <span className="italic">Live systems.</span>
           </span>
         </h1>
 
@@ -83,7 +83,7 @@ export default function HeroStage({ name, title, location, builds = 21 }) {
         </p>
 
         <p className="mt-5 text-sm text-stone-600 max-w-xl leading-relaxed">
-          <span className="font-semibold text-stone-900">All on one desk:</span> {desk.join(" · ")}
+          <span className="font-semibold text-stone-900">All on one desk:</span> {desk.join(", ")}
         </p>
 
         <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
@@ -100,12 +100,11 @@ export default function HeroStage({ name, title, location, builds = 21 }) {
       </div>
 
       {/* Collage stage: cut-out portrait layered with shapes, lines, a tower
-          whose windows are the builds, a framed system diagram and a
-          handwritten note */}
+          whose windows are the builds, a framed system diagram */}
       <div className="lg:col-span-5 relative">
-        <div className="relative mx-auto w-full max-w-sm lg:max-w-none xl:w-[118%] aspect-[10/11]">
-          {/* Pale panel behind the head */}
-          <div className="hero-wipe-down absolute right-0 top-0 w-[32%] h-[66%] bg-stone-200" style={{ "--d": "100ms" }} />
+        <div className="relative mx-auto w-full max-w-sm lg:max-w-none min-[1440px]:w-[118%] aspect-[10/11]">
+          {/* Pale panel behind the head and shoulders */}
+          <div className="hero-wipe-down absolute right-0 top-0 w-[32%] h-[48%] bg-stone-200" style={{ "--d": "100ms" }} />
 
           {/* Construction lines */}
           <svg
@@ -148,7 +147,7 @@ export default function HeroStage({ name, title, location, builds = 21 }) {
           {/* Tower: every window is a build */}
           <motion.a
             href="/work"
-            aria-label={`${builds} builds — see the work`}
+            aria-label={`${builds} builds: see the work`}
             style={{ x: towerX, y: towerY }}
             className="group absolute left-[3%] bottom-[14.5%] w-[40%] h-[36%] block"
           >
@@ -163,7 +162,7 @@ export default function HeroStage({ name, title, location, builds = 21 }) {
                   <i key={i} className={`window aspect-[3/4] ${[2, 7, 9].includes(i) ? "lit" : ""}`} style={{ "--i": i + firstTower }} />
                 ))}
               </span>
-              <span className="absolute left-0 -bottom-7 text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-600 group-hover:text-zapier-ink transition-colors whitespace-nowrap">
+              <span className="absolute left-0 -bottom-7 text-xs font-semibold text-stone-600 group-hover:text-zapier-ink transition-colors whitespace-nowrap">
                 {builds} builds, one desk
               </span>
             </span>
@@ -172,29 +171,16 @@ export default function HeroStage({ name, title, location, builds = 21 }) {
           {/* A system diagram where a second photo used to be: evidence, not another face */}
           <motion.a
             href="/work/b2g-gtm-pipeline"
-            aria-label="B2G outbound pipeline — read the system breakdown"
+            aria-label="B2G outbound pipeline: read the system breakdown"
             style={{ x: deskX, y: deskY }}
             className="absolute right-0 bottom-[2%] w-[46%] block"
           >
-            <span className="hero-rise block border-4 border-paper bg-stone-100 p-1.5 shadow-[0_18px_40px_-24px_rgb(0_0_0_/_0.45)]" style={{ "--d": "800ms" }}>
+            <span className="hero-cover hero-rise block border-4 border-paper bg-stone-100 p-1.5 shadow-[0_18px_40px_-24px_var(--shadow-ink)]" style={{ "--d": "800ms" }}>
               <span aria-hidden="true" className="block">
                 <ProjectCover kind="pipeline" />
               </span>
             </span>
           </motion.a>
-
-          {/* Handwritten note */}
-          <p
-            className="hand hero-note absolute right-[3%] top-[7%] text-stone-800 leading-[1.05] text-[clamp(1.25rem,2.1vw,1.9rem)]"
-            style={{ "--d": "1000ms" }}
-            aria-hidden="true"
-          >
-            Signals
-            <br />
-            Systems
-            <br />
-            Shipped
-          </p>
         </div>
       </div>
     </section>

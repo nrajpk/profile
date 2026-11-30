@@ -21,7 +21,7 @@ const systems = [...new Set([...roles[0].tools, ...projects.flatMap((p) => p.too
 ---
 
 <Layout
-  title={`CV — ${person.name}, ${person.title}`}
+  title={`CV: ${person.name}, ${person.title}`}
   description={`${person.name}'s CV: ${person.title.toLowerCase()} in the UAE. ${roles.length} roles since 2016, ${projects.length} production systems, ${education.degree}.`}
 >
   <main id="main" class="max-w-7xl mx-auto px-5 md:px-8 pt-28 md:pt-36 pb-24">
@@ -86,11 +86,11 @@ const systems = [...new Set([...roles[0].tools, ...projects.flatMap((p) => p.too
           </section>
           <section aria-labelledby="cv-marketing">
             <h2 id="cv-marketing" class="cv-h">Marketing</h2>
-            <p class="cv-tags">{craft.join('\u00a0· ')}</p>
+            <p class="cv-tags">{craft.join(", ")}</p>
           </section>
           <section aria-labelledby="cv-systems">
             <h2 id="cv-systems" class="cv-h">Systems</h2>
-            <p class="cv-tags">{systems.join('\u00a0· ')}</p>
+            <p class="cv-tags">{systems.join(", ")}</p>
           </section>
           <section aria-labelledby="cv-education">
             <h2 id="cv-education" class="cv-h">Education</h2>
@@ -109,7 +109,7 @@ const systems = [...new Set([...roles[0].tools, ...projects.flatMap((p) => p.too
     padding: clamp(1.5rem, 5vw, 3.5rem);
     background: var(--color-surface);
     border: 1px solid var(--color-stone-200);
-    box-shadow: 0 30px 60px -40px rgb(0 0 0 / 0.35);
+    box-shadow: 0 30px 60px -40px var(--shadow-ink);
     color: var(--color-stone-900);
   }
   .cv a { text-decoration: none; }
@@ -123,7 +123,7 @@ const systems = [...new Set([...roles[0].tools, ...projects.flatMap((p) => p.too
   .cv-summary { margin-top: 1.5rem; max-width: 46rem; font-size: 1.0625rem; line-height: 1.6; color: var(--color-stone-700); }
 
   .cv-body { margin-top: 2.5rem; display: grid; gap: 2.5rem; }
-  .cv-h { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-zapier-ink); padding-bottom: 0.5rem; border-bottom: 1px solid var(--color-stone-200); margin-bottom: 1.1rem; }
+  .cv-h { font-size: 1rem; font-weight: 700; color: var(--color-zapier-ink); padding-bottom: 0.5rem; border-bottom: 1px solid var(--color-stone-200); margin-bottom: 1.1rem; }
 
   .cv-roles { display: grid; gap: 1.6rem; }
   .cv-role-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 0.25rem 1rem; }
@@ -160,28 +160,28 @@ const systems = [...new Set([...roles[0].tools, ...projects.flatMap((p) => p.too
      margins, and the downloadable PDF) the second block sets roomier type.
      Re-measure both after adding content. */
   @media print {
-    .cv { max-width: none; padding: 0; border: 0; box-shadow: none; background: #fff; color: #000; font-size: 9pt; }
-    .cv-head { grid-template-columns: 21mm minmax(0, 1fr) auto; gap: 5mm; padding-bottom: 6pt; border-bottom-width: 1.5pt; border-color: #000; break-inside: avoid; }
+    .cv { max-width: none; padding: 0; border: 0; box-shadow: none; background: transparent; color: var(--print-ink); font-size: 9pt; }
+    .cv-head { grid-template-columns: 21mm minmax(0, 1fr) auto; gap: 5mm; padding-bottom: 6pt; border-bottom-width: 1.5pt; border-color: var(--print-ink); break-inside: avoid; }
     .cv-photo { width: 21mm; }
     .cv-name { font-size: 23pt; }
-    .cv-title { margin-top: 2pt; font-size: 10.5pt; color: #222; }
-    .cv-contact { grid-column: auto; text-align: right; font-size: 8.25pt; line-height: 1.45; color: #222; }
-    .cv-summary { margin-top: 7pt; max-width: none; font-size: 9.5pt; line-height: 1.4; color: #222; }
+    .cv-title { margin-top: 2pt; font-size: 10.5pt; color: var(--print-ink-2); }
+    .cv-contact { grid-column: auto; text-align: right; font-size: 8.25pt; line-height: 1.45; color: var(--print-ink-2); }
+    .cv-summary { margin-top: 7pt; max-width: none; font-size: 9.5pt; line-height: 1.4; color: var(--print-ink-2); }
     .cv-body { margin-top: 10pt; grid-template-columns: minmax(0, 1fr) 30%; gap: 7mm; }
-    .cv-h { font-size: 7.5pt; margin-bottom: 5pt; padding-bottom: 2.5pt; color: #a33000; border-color: #ccc; }
+    .cv-h { font-size: 8.5pt; margin-bottom: 5pt; padding-bottom: 2.5pt; color: var(--print-accent); border-color: var(--print-rule); }
     .cv-roles { gap: 8pt; }
     .cv-role, .cv-side section { break-inside: avoid; }
     .cv-role-head h3 { font-size: 9.5pt; line-height: 1.3; }
-    .cv-when, .cv-where { font-size: 8.25pt; color: #444; }
+    .cv-when, .cv-where { font-size: 8.25pt; color: var(--print-ink-4); }
     .cv-where { margin-top: 1pt; }
     .cv-points { margin-top: 2.5pt; gap: 1pt; }
-    .cv-points li { font-size: 9pt; line-height: 1.33; color: #111; padding-left: 9pt; }
-    .cv-points li::before { left: 0.5pt; color: #c83800; }
+    .cv-points li { font-size: 9pt; line-height: 1.33; color: var(--print-ink); padding-left: 9pt; }
+    .cv-points li::before { left: 0.5pt; color: var(--print-accent-2); }
     .cv-side { gap: 9pt; }
     .cv-list { gap: 4.5pt; }
     .cv-cases li { gap: 1pt; }
     .cv-cases a { font-size: 9pt; }
-    .cv-cases span, .cv-tags, .cv-note { font-size: 8.5pt; line-height: 1.36; color: #333; }
+    .cv-cases span, .cv-tags, .cv-note { font-size: 8.5pt; line-height: 1.36; color: var(--print-ink-3); }
     .cv-note { margin-top: 5pt; }
   }
 
@@ -193,7 +193,7 @@ const systems = [...new Set([...roles[0].tools, ...projects.flatMap((p) => p.too
     .cv-contact { font-size: 8.75pt; line-height: 1.5; }
     .cv-summary { margin-top: 10pt; font-size: 10.25pt; line-height: 1.45; }
     .cv-body { margin-top: 14pt; gap: 8mm; }
-    .cv-h { font-size: 7.75pt; margin-bottom: 7pt; padding-bottom: 3pt; }
+    .cv-h { font-size: 8.75pt; margin-bottom: 7pt; padding-bottom: 3pt; }
     .cv-roles { gap: 12pt; }
     .cv-role-head h3 { font-size: 10.25pt; }
     .cv-when, .cv-where { font-size: 8.75pt; }

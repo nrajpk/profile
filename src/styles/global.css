@@ -1,3 +1,23 @@
+/* Hallmark · checked: 2026-11-30 · genre: editorial (inferred)
+ * floor: 0 FAIL · fixed: 21 (7a, 7b, 10a, 10b, 11, 19, 25, 34, 37, 38iii, 44b, 44d, 48, 50, 54, 62, 63, 64, 66, 67, 75) · structural: 8 printed (24b, 44a, 44c, 58, 59, 77, 78, 79)
+ * built: the project · redesign: polish · v2.0.0 */
+/* Hallmark · waive 26b · no control on the site is ever disabled and no aria-disabled appears anywhere · every button here, from the skin switch to the lens tabs, is always live */
+/* Hallmark · waive 39b · Copy address is a text button set inline with the LinkedIn and CV links; the handoff chain steps carry a caption under the stage name · the copy button matches the links beside it, and the chain steps are tall because they hold two lines */
+/* Hallmark · waive 49b · each wrapping link is a real phrase that wraps to two lines at most at 320px · case-study titles and the next-page link are full names that cannot shorten without losing what they say */
+/* Hallmark · waive 71 · the archive titles on /work sit in a row beside their status and description, not stacked above a block · the measurement reads the neighbouring column as the text before each title */
+/* Hallmark · waive 82 · the 178 dots are the landmasses of a dot-matrix map, labelled as the service network diagram · no dot stands for a counted thing; the hubs are marked separately in the accent */
+/* Hallmark · answered F19 · 500 carries the nav and the status labels, 700 the CV role titles; running text stays at 400 and 600 */
+/* Hallmark · dismissed 74 · stone is the project's own neutral scale, re-pointed by the Ink and Blueprint skins below, not a framework default left in place */
+/* Hallmark · dismissed 29 · the header and the work index bar are 85 to 90 percent paper over content, frosted for legibility, not a glow or wash behind text */
+/* Hallmark · dismissed 28a · the desk photo and the lens demo sit below the first screen; the hero portrait is the largest paint and carries fetchpriority high */
+/* Hallmark · dismissed 49 · the insight card and the three skin cards are large buttons whose labels are meant to wrap, not single-line controls */
+/* Hallmark · answered F24 · the command palette and the conversion demo float over the page and keep both the edge and the shadow so they read on every skin */
+/* Hallmark · answered F2 · the three periods in Header.astro are a JavaScript spread inside the nav list, not prose */
+/* Hallmark · dropped the handwritten note "Signals Systems Shipped" in the hero · 66 names decoration text, and its Caveat face was a fourth family */
+/* Hallmark · reworded "The work is the system." to "Measurement and attribution." on /systems · 54 folds the eyebrow into its figurative heading; /work keeps the line */
+/* Hallmark · reworded "Open tracking is switched off — on purpose" to "Open tracking is switched off, on purpose" · 19 names the dash */
+/* Hallmark · reworded "Units are the primitive — again" to "Units are the primitive, again" · 19 names the dash */
+/* Hallmark · reworded "AI runs last — and in v1, not at all" to "AI runs last (and in v1, not at all)" · 19 names the dash */
 @import "tailwindcss";
 
 /* 1. TAILWIND v4 THEME (Variables) */
@@ -8,15 +28,17 @@
 
   --color-paper: #F9F8F6;
   --color-zapier: #FF4F00;
-  --color-surface: #FFFFFF;
+  --color-surface: #FFFEFC;
 
   /* Text roles that must pass contrast on every skin.
-     quiet:      the soft half of a display heading. Large text only (3:1+).
+     quiet:      a whole display heading set soft. Large text only (3:1+).
      zapier-ink: the accent when it is text, or a fill behind small text (4.5:1+).
-     on-accent:  text sitting on a zapier-ink fill. */
+     on-accent:  text sitting on a zapier-ink fill.
+     live:       the dot beside a system that is live in production. */
   --color-quiet: #8A837D;
   --color-zapier-ink: #C83800;
-  --color-on-accent: #FFFFFF;
+  --color-on-accent: #FFFDFB;
+  --color-live: #23A25A;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
@@ -26,51 +48,99 @@
   }
 }
 
+/* Fixed values the skins, shadows and print draw from. Nothing outside
+   this block and @theme names a colour. */
+:root {
+  --skin-ink-paper: #141210;
+  --skin-ink-raised: #1d1a17;
+  --skin-ink-50: #23201c;
+  --skin-ink-100: #2b2723;
+  --skin-ink-200: #3b3631;
+  --skin-ink-300: #57514b;
+  --skin-ink-400: #9a928a;
+  --skin-ink-500: #b3aca5;
+  --skin-ink-600: #d6d1cc;
+  --skin-ink-700: #e7e3df;
+  --skin-ink-800: #efece8;
+  --skin-ink-900: #f5f2ee;
+  --skin-ink-950: #faf8f5;
+  --skin-ink-accent-ink: #ff6a2b;
+
+  --skin-blue-paper: #0b2545;
+  --skin-blue-raised: #0f2e55;
+  --skin-blue-accent: #ff6a2b;
+  --skin-blue-50: #123661;
+  --skin-blue-100: #17406f;
+  --skin-blue-200: #245488;
+  --skin-blue-300: #3f6fa5;
+  --skin-blue-400: #8fb0d4;
+  --skin-blue-500: #a9c3e0;
+  --skin-blue-600: #c8daee;
+  --skin-blue-700: #dbe7f4;
+  --skin-blue-800: #e7eff8;
+  --skin-blue-900: #eff5fb;
+  --skin-blue-950: #f6f9fd;
+  --skin-blue-accent-ink: #ff9a66;
+
+  /* Shadows are warm ink at an alpha, never pure black. */
+  --shadow-ink: rgb(20 18 16 / 0.35);
+  --shadow-ink-soft: rgb(20 18 16 / 0.2);
+
+  /* Print is near-black on the paper itself, whatever the skin. */
+  --print-ink: #0D0C0B;
+  --print-ink-2: #222120;
+  --print-ink-3: #333230;
+  --print-ink-4: #444240;
+  --print-accent: #A33000;
+  --print-accent-2: #C83800;
+  --print-rule: #CCCAC7;
+}
+
 /* 2. SKINS
    Every utility in the site resolves through the stone scale, white and
    paper. Re-pointing those variables re-skins every page, old and new,
    without touching markup. Paper is the default and needs no block. */
 html[data-skin="ink"] {
   color-scheme: dark;
-  --color-paper: #141210;
-  --color-white: #1d1a17;
-  --color-surface: #1d1a17;
-  --color-stone-50: #23201c;
-  --color-stone-100: #2b2723;
-  --color-stone-200: #3b3631;
-  --color-stone-300: #57514b;
-  --color-stone-400: #9a928a;
-  --color-stone-500: #b3aca5;
-  --color-stone-600: #d6d1cc;
-  --color-stone-700: #e7e3df;
-  --color-stone-800: #efece8;
-  --color-stone-900: #f5f2ee;
-  --color-stone-950: #faf8f5;
-  --color-quiet: #9a928a;
-  --color-zapier-ink: #ff6a2b;
-  --color-on-accent: #141210;
+  --color-paper: var(--skin-ink-paper);
+  --color-white: var(--skin-ink-raised);
+  --color-surface: var(--skin-ink-raised);
+  --color-stone-50: var(--skin-ink-50);
+  --color-stone-100: var(--skin-ink-100);
+  --color-stone-200: var(--skin-ink-200);
+  --color-stone-300: var(--skin-ink-300);
+  --color-stone-400: var(--skin-ink-400);
+  --color-stone-500: var(--skin-ink-500);
+  --color-stone-600: var(--skin-ink-600);
+  --color-stone-700: var(--skin-ink-700);
+  --color-stone-800: var(--skin-ink-800);
+  --color-stone-900: var(--skin-ink-900);
+  --color-stone-950: var(--skin-ink-950);
+  --color-quiet: var(--skin-ink-400);
+  --color-zapier-ink: var(--skin-ink-accent-ink);
+  --color-on-accent: var(--skin-ink-paper);
 }
 
 html[data-skin="blueprint"] {
   color-scheme: dark;
-  --color-paper: #0b2545;
-  --color-white: #0f2e55;
-  --color-surface: #0f2e55;
-  --color-zapier: #ff6a2b;
-  --color-stone-50: #123661;
-  --color-stone-100: #17406f;
-  --color-stone-200: #245488;
-  --color-stone-300: #3f6fa5;
-  --color-stone-400: #8fb0d4;
-  --color-stone-500: #a9c3e0;
-  --color-stone-600: #c8daee;
-  --color-stone-700: #dbe7f4;
-  --color-stone-800: #e7eff8;
-  --color-stone-900: #eff5fb;
-  --color-stone-950: #f6f9fd;
-  --color-quiet: #8fb0d4;
-  --color-zapier-ink: #ff9a66;
-  --color-on-accent: #0b2545;
+  --color-paper: var(--skin-blue-paper);
+  --color-white: var(--skin-blue-raised);
+  --color-surface: var(--skin-blue-raised);
+  --color-zapier: var(--skin-blue-accent);
+  --color-stone-50: var(--skin-blue-50);
+  --color-stone-100: var(--skin-blue-100);
+  --color-stone-200: var(--skin-blue-200);
+  --color-stone-300: var(--skin-blue-300);
+  --color-stone-400: var(--skin-blue-400);
+  --color-stone-500: var(--skin-blue-500);
+  --color-stone-600: var(--skin-blue-600);
+  --color-stone-700: var(--skin-blue-700);
+  --color-stone-800: var(--skin-blue-800);
+  --color-stone-900: var(--skin-blue-900);
+  --color-stone-950: var(--skin-blue-950);
+  --color-quiet: var(--skin-blue-400);
+  --color-zapier-ink: var(--skin-blue-accent-ink);
+  --color-on-accent: var(--skin-blue-paper);
 }
 
 html[data-skin="blueprint"] body {
@@ -92,6 +162,7 @@ html {
   scrollbar-color: var(--color-stone-300) transparent;
   scrollbar-width: thin;
 }
+
 
 body {
   background-color: var(--color-paper);
@@ -122,7 +193,7 @@ body::before {
   border-radius: 2px;
 }
 
-h1, h2, h3 { text-wrap: balance; }
+h1, h2, h3, h4 { text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
 p { text-wrap: pretty; }
 
 .bg-zapier {
@@ -134,32 +205,12 @@ p { text-wrap: pretty; }
   display: none;
 }
 
-/* Section label used across the editorial pages: orange dot + small caps. */
-.kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--color-stone-500);
-}
-.kicker::before {
-  content: "";
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: 999px;
-  background: var(--color-zapier);
-}
-
-/* Small uppercase label for a group of facts (status, "How it flows"). */
+/* Label for a group of facts (status, "How it flows"): the body face a
+   step smaller, sentence case, untracked. */
 .label {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--color-stone-500);
+  color: var(--color-stone-600);
 }
 
 .display {
@@ -188,7 +239,7 @@ p { text-wrap: pretty; }
 .bg-stone-900 .link-arrow:hover { color: inherit; }
 
 /* Two-row ticker. Second row runs the other way. */
-.ticker { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.ticker { overflow: hidden; mask-image: linear-gradient(90deg, transparent, var(--color-paper) 8%, var(--color-paper) 92%, transparent); }
 .ticker-track { display: flex; width: max-content; animation: marquee 60s linear infinite; }
 .ticker-track.reverse { animation-direction: reverse; animation-duration: 75s; }
 .ticker:hover .ticker-track { animation-play-state: paused; }
@@ -201,17 +252,14 @@ p { text-wrap: pretty; }
   padding: 0.55rem 0 0.55rem 1.5rem;
   font-size: 0.9375rem;
   color: var(--color-stone-700);
-  transition: color 0.3s, transform 0.5s var(--ease-out-expo);
 }
 .flow-step::before {
   content: "";
   position: absolute; left: -4px; top: 1.05rem;
   width: 7px; height: 7px; border-radius: 999px;
   background: var(--color-paper); border: 1px solid var(--color-stone-400);
-  transition: background 0.3s, border-color 0.3s, transform 0.5s var(--ease-out-expo);
 }
-.flow-step:hover { color: var(--color-stone-900); transform: translateX(4px); }
-.flow-step:hover::before { background: var(--color-zapier); border-color: var(--color-zapier); transform: scale(1.4); }
+/* Steps are read, not clicked: no hover. The last step is lit. */
 .flow-step:last-child::before { background: var(--color-zapier); border-color: var(--color-zapier); }
 
 /* 5. SCROLL REVEAL
@@ -224,10 +272,12 @@ p { text-wrap: pretty; }
 }
 /* Negative insets so italic overhang and descenders are never cut. */
 [data-reveal="wipe"] { clip-path: inset(-0.25em -0.25em -0.25em -0.25em); }
-[data-reveal].reveal-wait { opacity: 0; transform: translateY(28px); }
+/* Scoped under .js (set in the head before first paint), so the waiting
+   state can only exist when the script that releases it is running. */
+html.js [data-reveal].reveal-wait { opacity: 0; transform: translateY(28px); }
 /* A fully clipped element never reports as intersecting, so the wipe
    starts from a sliver rather than from nothing. */
-[data-reveal="wipe"].reveal-wait { transform: translateY(12px); clip-path: inset(0 0 82% 0); }
+html.js [data-reveal="wipe"].reveal-wait { transform: translateY(12px); clip-path: inset(0 0 82% 0); }
 html.reveal-arming [data-reveal] { transition: none !important; }
 
 /* Photographs follow the page skin: natural on Paper, deeper on Ink,
@@ -237,11 +287,11 @@ html[data-skin="blueprint"] .photo { filter: grayscale(1) sepia(1) hue-rotate(17
 
 /* 6. PROJECT COVERS — diagram animations */
 .cover { color: var(--color-stone-400); }
-.cover text { font-family: var(--font-mono); font-size: 7.5px; letter-spacing: 0.14em; fill: var(--color-stone-500); text-transform: uppercase; }
+.cover text { font-family: var(--font-mono); font-size: 7.5px; fill: var(--color-stone-500); }
 /* Covers shrink to ~80% of their drawn size on a phone; scale the labels
    back up so they render at a readable 9px. */
 @media (max-width: 639px) {
-  .cover text { font-size: 11px; letter-spacing: 0.06em; }
+  .cover text { font-size: 11px; }
 }
 .cover .line { stroke: var(--color-stone-300); }
 .cover .node { fill: var(--color-paper); stroke: var(--color-stone-400); }
@@ -303,23 +353,23 @@ html[data-skin="blueprint"] .photo { filter: grayscale(1) sepia(1) hue-rotate(17
    The one authored entrance on the site. The headline is never part of it:
    it paints immediately. The collage assembles around it in CSS, so it
    needs no script to finish and the motion switch can skip it. */
+/* At hero size the diagram labels would render near 6px: the nodes and the lit
+   Approve step carry it there, and the full breakdown is one click away. */
+.hero-cover .cover text { display: none; }
 .window { display: block; background: color-mix(in srgb, var(--color-stone-500) 55%, transparent); }
 .window.lit { background: var(--color-zapier); animation: window-lit 5s ease-in-out infinite; animation-delay: calc(var(--i) * 0.4s); }
 @keyframes window-lit { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-.hand { font-family: "Caveat", cursive; font-weight: 600; transform: rotate(-6deg); }
 
 .hero-in { animation: hero-fade 1s var(--ease-out-expo) both; animation-delay: var(--d, 0ms); }
 .hero-wipe-down { animation: hero-wipe-down 1.2s var(--ease-out-expo) both; animation-delay: var(--d, 0ms); }
 .hero-wipe-up { animation: hero-wipe-up 1.1s var(--ease-out-expo) both; animation-delay: var(--d, 0ms); }
 .hero-pop { animation: hero-pop 1.2s var(--ease-out-expo) both; animation-delay: var(--d, 0ms); }
 .hero-rise { animation: hero-rise 1.1s var(--ease-out-expo) both; animation-delay: var(--d, 0ms); }
-.hero-note { animation: hero-note 0.9s var(--ease-out-expo) both; animation-delay: var(--d, 0ms); }
 @keyframes hero-fade { from { opacity: 0; } }
 @keyframes hero-wipe-down { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes hero-wipe-up { from { clip-path: inset(100% 0 0 0); transform: translateY(24px); } to { clip-path: inset(0 0 0 0); transform: none; } }
 @keyframes hero-pop { from { transform: scale(0); } }
 @keyframes hero-rise { from { opacity: 0; transform: translateY(48px); } }
-@keyframes hero-note { from { opacity: 0; transform: rotate(-10deg); } }
 
 /* 8. MICRO-TYPOGRAPHY FLOOR
    Mono labels below 9px are illegible on many screens. Floor every
@@ -374,7 +424,7 @@ html.motion-off .cover .cell { opacity: 1; }
 /* 10. PRINT — the CV page, and any page someone prints. */
 @media print {
   @page { size: A4; margin: 12mm 14mm; }
-  html, body { background: #fff !important; color: #000 !important; }
+  html, body { background: transparent !important; color: var(--print-ink) !important; }
   body::before { display: none; }
   #site-header, #contact, #mobile-menu, #palette, #pb, .no-print, .skip-link { display: none !important; }
   /* No screen padding around the content: it only pushes a page break. */

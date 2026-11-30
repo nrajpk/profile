@@ -4,7 +4,7 @@ import ProjectCover from '../../components/ProjectCover.jsx';
 import { projects } from '../../data/projects.js';
 import ArchiveCover from '../../components/ArchiveCover.jsx';
 import { archive, groups, statusLabels } from '../../data/archive.js';
-import { chains } from '../../data/compose.js';
+import { chains, statusDot } from '../../data/compose.js';
 import { person } from '../../data/site.js';
 
 const chainNames = Object.fromEntries(chains.map((c) => [c.id, c.tab]));
@@ -13,15 +13,14 @@ const arrow = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" strok
 ---
 
 <Layout
-  title={`Work — Production Systems | ${person.name}`}
-  description={`${count(projects.length)[0].toUpperCase() + count(projects.length).slice(1)} production systems across data extraction, CRM product ownership, tender compliance and production tracking — each with what changed, its flow and sanitized evidence — plus ${archive.length} more builds.`}
+  title={`Work: Production Systems | ${person.name}`}
+  description={`${count(projects.length)[0].toUpperCase() + count(projects.length).slice(1)} production systems across data extraction, CRM product ownership, tender compliance and production tracking, each with what changed, its flow and sanitized evidence, plus ${archive.length} more builds.`}
 >
   <main id="main" class="overflow-x-clip">
     <header class="max-w-7xl mx-auto px-5 md:px-8 pt-32 md:pt-44 pb-16 md:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
       <div class="lg:col-span-8">
-        <span class="kicker mb-8">Built Work — Production Systems</span>
         <h1 class="display">
-          Production work, <br /><span class="italic text-quiet">kept factual.</span>
+          Production work, <br /><span class="italic">kept factual.</span>
         </h1>
       </div>
       <p class="lg:col-span-4 text-stone-600 leading-relaxed">
@@ -51,23 +50,23 @@ const arrow = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" strok
         <article id={p.slug} class="scroll-mt-32 py-16 md:py-28 border-b border-stone-200 last:border-b-0 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           <a
             href={p.href}
-            aria-label={`${p.title} — full system breakdown`}
+            aria-label={`${p.title}: full system breakdown`}
             class:list={[
-              'cover-frame group block bg-stone-100 border border-stone-200 p-4 md:p-8',
+              'cover-frame block bg-stone-100 border border-stone-200 hover:border-stone-400 transition-colors p-4 md:p-8',
               i % 2 === 0 ? 'lg:col-span-7' : 'lg:col-span-6 lg:order-2 lg:mt-24',
             ]}
             data-reveal="wipe"
           >
-            <ProjectCover kind={p.cover} className="transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
+            <ProjectCover kind={p.cover} />
           </a>
 
           <div class:list={[i % 2 === 0 ? 'lg:col-span-5' : 'lg:col-span-6 lg:order-1']}>
-            <p class="label flex items-center gap-2 mb-5">
-              <span class:list={['h-1.5 w-1.5 rounded-full', p.status.startsWith('Live') ? 'bg-green-500' : 'bg-zapier']}></span> {p.status}
-            </p>
             <h2 class="font-serif text-4xl md:text-5xl leading-[1.02] tracking-tight">
               <a href={p.href} class="hover:text-zapier-ink transition-colors">{p.title}</a>
             </h2>
+            <p class="mt-4 label flex items-center gap-2">
+              <span class:list={['h-1.5 w-1.5 rounded-full', p.status.startsWith('Live') ? 'bg-live' : 'bg-stone-700']}></span> {p.status}
+            </p>
             <p class="mt-5 text-lg text-stone-600 leading-relaxed">{p.desc}</p>
 
             <h3 class="mt-10 label">What changed</h3>
@@ -78,7 +77,7 @@ const arrow = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" strok
               </div>
               <div>
                 <dt class="sr-only">Now</dt>
-                <dd class="font-serif text-2xl leading-[1.15]">{p.after}</dd>
+                <dd class="font-serif text-2xl leading-[1.3]">{p.after}</dd>
               </div>
             </dl>
 
@@ -111,7 +110,7 @@ const arrow = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" strok
     <section id="more-work" class="scroll-mt-32 border-t border-stone-200">
       <div class="max-w-7xl mx-auto px-5 md:px-8 pt-20 md:pt-32 grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
         <h2 class="lg:col-span-8 font-serif text-5xl md:text-6xl leading-[0.98] tracking-tight">
-          And the rest of the bench. <span class="italic text-quiet">{count(archive.length)[0].toUpperCase() + count(archive.length).slice(1)} more builds.</span>
+          And the rest of the bench. <span class="italic">{count(archive.length)[0].toUpperCase() + count(archive.length).slice(1)} more builds.</span>
         </h2>
         <p class="lg:col-span-4 text-stone-600 leading-relaxed">
           Company platforms, my own products, builds for friends and experiments. Open any of them for its diagram, flow and evidence.
@@ -130,8 +129,8 @@ const arrow = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" strok
               <li class="border-b border-stone-200">
                 <details id={p.id} class="archive-item scroll-mt-32">
                   <summary class="grid grid-cols-[1fr_auto] md:grid-cols-12 gap-x-6 gap-y-2 py-6 md:py-7 cursor-pointer">
-                    <span class="md:col-span-2 label flex items-center gap-2 md:pt-2 order-first">
-                      <span class:list={['h-1.5 w-1.5 rounded-full shrink-0', p.status === 'live' ? 'bg-green-500' : 'bg-zapier']}></span>
+                    <span class="md:col-span-2 label flex items-center gap-2 self-start md:pt-2 order-first">
+                      <span class:list={['h-1.5 w-1.5 rounded-full shrink-0', statusDot[p.status]]}></span>
                       {statusLabels[p.status]}
                     </span>
                     <h4 class="col-span-2 md:col-span-4 font-serif font-normal text-3xl md:text-[2.1rem] leading-[1.05] tracking-tight">{p.title}</h4>
@@ -217,6 +216,8 @@ const arrow = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" strok
 </Layout>
 
 <style>
+  /* Display heads wrap a long word instead of pushing the page wide. */
+  h2 { text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
   .archive-item summary { list-style: none; }
   .archive-item summary::-webkit-details-marker { display: none; }
   .archive-item summary:hover .toggle { border-color: var(--color-stone-900); }

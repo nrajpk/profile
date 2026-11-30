@@ -25,14 +25,14 @@ const decisions = [
   },
   {
     n: '02',
-    title: 'Open tracking is switched off — on purpose',
+    title: 'Open tracking is switched off, on purpose',
     what: 'The live campaign config has open_tracking and link_tracking disabled. Reported opens on this system are zero, and that is correct.',
-    whyNot: 'Tracking pixels and rewritten links raise spam-filter risk and inflate dashboards with unreliable data. For a low-volume, high-consideration pipeline, the only metrics that matter are replies and opportunities — so those are the only ones measured.',
+    whyNot: 'Tracking pixels and rewritten links raise spam-filter risk and inflate dashboards with unreliable data. For a low-volume, high-consideration pipeline, the only metrics that matter are replies and opportunities, so those are the only ones measured.',
   },
   {
     n: '03',
     title: 'Volume is capped, plain-text first, stop-on-reply',
-    what: 'Daily send cap of 10–15, first email is text-only, sending restricted to UAE business hours (Sun–Thu), and the sequence halts the moment a lead replies.',
+    what: 'Daily send cap of 10 to 15, first email is text-only, sending restricted to UAE business hours (Sunday to Thursday), and the sequence halts the moment a lead replies.',
     whyNot: 'A 100/day blast would produce bigger vanity numbers and a burned domain. Sender reputation is the pipeline\'s scarcest asset; every config choice protects it.',
   },
   {
@@ -45,7 +45,7 @@ const decisions = [
     n: '05',
     title: 'Guardrails before AI, validation before guardrails',
     what: 'Extraction runs through field validation and rate-limit-aware guardrails before any AI qualification step. Batch continuation uses a search-signature so re-runs never re-process the same segment.',
-    whyNot: 'LLMs applied to dirty data produce confident garbage. Cleaning first means the qualification layer scores real records — and the dedup signature keeps API spend flat as the pipeline scales.',
+    whyNot: 'LLMs applied to dirty data produce confident garbage. Cleaning first means the qualification layer scores real records, and the dedup signature keeps API spend flat as the pipeline scales.',
   },
   {
     n: '06',
@@ -61,7 +61,7 @@ const pipeline = [
   'Field validation + combined mapping',
   'Extraction guardrails (rate limits, retries)',
   'AI qualification against ICP rules',
-  'Airtable review queue — human approval',
+  'Airtable review queue: human approval',
   'Event-driven push to sending platform',
   'Sequenced outreach, stop-on-reply',
   'Merged live reporting endpoint',
@@ -70,11 +70,11 @@ const pipeline = [
 
 <CaseStudy
   slug="b2g-gtm-pipeline"
-  title="B2G GTM Pipeline — System Breakdown | Nikhil Raj PK"
+  title="B2G GTM Pipeline: System Breakdown | Nikhil Raj PK"
   description="Full decision-level breakdown of a live B2G lead generation pipeline: AI qualification, human-in-the-loop approval, deliverability-first sending, and merged reporting. Real production telemetry."
   headline="A B2G outbound pipeline where automation does the work and"
   headlineQuiet="judgment does the deciding."
-  lede="Built for long-cycle armoured vehicle sales into government and defense-adjacent markets — an environment where one careless email costs more than a hundred good ones earn. Every design decision below follows from that constraint."
+  lede="Built for long-cycle armoured vehicle sales into government and defense-adjacent markets, an environment where one careless email costs more than a hundred good ones earn. Every design decision below follows from that constraint."
   figures={{
     label: 'Production telemetry',
     asOf: `Queried from live tooling, ${telemetry.pulledOn}`,
@@ -84,15 +84,15 @@ const pipeline = [
       { value: `${telemetry.emailsSent} → ${telemetry.positiveReplies}`, label: 'First emails → positive replies' },
       { value: telemetry.opportunities, label: 'Opportunity created' },
     ],
-    note: `These are real figures from a deliberately low-volume launch phase: ${telemetry.dailyCap}/day cap, ${telemetry.bounces} bounce, open tracking disabled by design (see Decision 02). Small numbers, honestly reported — the system is built to scale volume only after deliverability is proven.`,
+    note: `These are real figures from a deliberately low-volume launch phase: ${telemetry.dailyCap}/day cap, ${telemetry.bounces} bounce, open tracking disabled by design (see Decision 02). Small numbers, honestly reported: the system is built to scale volume only after deliverability is proven.`,
   }}
   problem="Sourcing B2G prospects meant hours of manual research per batch, inconsistent record quality, and no clean handoff between research, qualification, and outreach. Sales attention was going into copy-paste work instead of conversations."
-  constraint="Defense-adjacent outreach cannot tolerate spray-and-pray. Wrong targets, burned domains, or sloppy personalization carry reputational cost far beyond marketing. The system had to be fast <em>and</em> conservative — which is exactly the tension the architecture resolves."
+  constraint="Defense-adjacent outreach cannot tolerate spray-and-pray. Wrong targets, burned domains, or sloppy personalization carry reputational cost far beyond marketing. The system had to be fast <em>and</em> conservative, which is exactly the tension the architecture resolves."
   sequence={{ title: 'The pipeline.', steps: pipeline }}
   decisionsTitle="Six decisions that define the system."
   decisionsIntro="Anyone can wire APIs together. The system is the set of choices about what <em>not</em> to automate, what not to track, and what not to send."
   decisions={decisions}
   stack={['n8n', 'Apollo API', 'Apify', 'Airtable', 'Instantly', 'Smartlead', 'Claude / LLM APIs', 'Webhooks / REST']}
   disclosure={`Telemetry figures were queried directly from the production workflow engine and sending platform on ${telemetry.pulledOn}. Prospect data, recipient identities, campaign contents, and client-specific details are omitted. Figures reflect an early controlled-volume phase and are reported as-is, without extrapolation.`}
-  walkthrough="I can walk through the workflow architecture, the qualification prompt design, and the deliverability setup live — with the actual system on screen."
+  walkthrough="I can walk through the workflow architecture, the qualification prompt design, and the deliverability setup live, with the actual system on screen."
 />

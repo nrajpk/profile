@@ -2,17 +2,9 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import useMotionOff from "./useMotionOff.js";
 import { ArrowUpRight } from "lucide-react";
+import { statusDot as dot } from "../data/compose.js";
 
 const ease = [0.16, 1, 0.3, 1];
-
-const dot = {
-  live: "bg-green-500",
-  internal: "bg-zapier",
-  built: "bg-stone-700",
-  build: "bg-stone-500",
-  pilot: "bg-stone-400",
-  prototype: "bg-stone-300",
-};
 
 // Shows how separate builds line up into one larger system. Pick a system;
 // each row is one handoff and names the build that owns it.
@@ -105,10 +97,10 @@ export default function Composer({ chains, statusLabels }) {
                     <span className="block font-semibold text-stone-900">{stage.project}</span>
                     <span className="block mt-1 text-sm text-stone-600 leading-relaxed">{stage.line}</span>
                   </span>
-                  <span className="col-start-2 md:col-start-auto flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-stone-500 whitespace-nowrap">
+                  <span className="col-start-2 md:col-start-auto flex items-center gap-2 text-sm font-semibold text-stone-600 whitespace-nowrap">
                     <span className={`h-1.5 w-1.5 rounded-full ${dot[stage.status]}`} />
                     {statusLabels[stage.status]}
-                    <ArrowUpRight size={13} className="text-stone-400 transition-all duration-300 group-hover:text-zapier group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    <ArrowUpRight size={13} aria-hidden="true" className="text-stone-400 transition-[color,transform] duration-300 group-hover:text-zapier group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </span>
                 </a>
               </motion.li>

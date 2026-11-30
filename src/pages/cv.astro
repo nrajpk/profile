@@ -15,6 +15,14 @@ const origin = Astro.site ?? new URL('https://www.nrajpk.com');
 const site = origin.host.replace(/^www\./, '');
 // Absolute links, so they still work inside the downloaded PDF.
 const abs = (path) => new URL(path, origin).href;
+// Contact row icons (Lucide outlines, MIT), drawn in currentColor.
+const icon = {
+  mail: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+  linkedin: '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/>',
+  pin: '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+  link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+};
+const svg = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon[name]}</svg>`;
 ---
 
 <Layout
@@ -35,23 +43,23 @@ const abs = (path) => new URL(path, origin).href;
 
     <article class="cv">
       <header class="cv-head">
-        <img class="cv-photo" src="/photos/headshot.webp" alt={`${person.name} at a desk, smiling, hands clasped`} width="480" height="480" fetchpriority="high" />
-        <div>
-          <h1 class="cv-name">{person.name}</h1>
-          <p class="cv-title">{cvIntro.headline}</p>
-          <p class="cv-focus">{cvIntro.focus.join(' · ')}</p>
-        </div>
-        <ul class="cv-contact">
-          <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
-          <li><a href={contact.linkedin}>{contact.linkedin.replace(/^https:\/\/www\./, '')}</a></li>
-          <li><a href={abs('/')}>{site}</a></li>
-          <li>{contact.location}</li>
+        <h1 class="cv-name">{person.name}</h1>
+        <p class="cv-title">{cvIntro.headline}</p>
+        <p class="cv-focus">{cvIntro.focus.join(' · ')}</p>
+        <ul class="cv-contact" aria-label="Contact">
+          <li><Fragment set:html={svg('mail')} /><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
+          <li><Fragment set:html={svg('linkedin')} /><a href={contact.linkedin}>{contact.linkedin.replace(/^https:\/\/www\./, '')}</a></li>
+          <li><Fragment set:html={svg('pin')} /><span>{contact.location}</span></li>
+          <li><Fragment set:html={svg('link')} /><a href={abs('/')}>{site}</a></li>
         </ul>
+        <img class="cv-photo" src="/photos/headshot.webp" alt={`${person.name} at a desk, smiling, hands clasped`} width="480" height="480" fetchpriority="high" />
       </header>
 
       <section class="cv-intro" aria-labelledby="cv-profile">
         <h2 id="cv-profile" class="cv-kicker">{cvIntro.kicker}</h2>
-        <p class="cv-summary">{cvIntro.summary}</p>
+        <div class="cv-summary">
+          {cvIntro.summary.map((line) => <p>{line}</p>)}
+        </div>
       </section>
 
       <section class="cv-section" aria-labelledby="cv-skills">
@@ -124,16 +132,31 @@ const abs = (path) => new URL(path, origin).href;
   .cv a { text-decoration: none; }
   .cv a:hover { color: var(--color-zapier-ink); }
 
-  .cv-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.25rem; align-items: end; padding-bottom: 1.5rem; border-bottom: 2px solid var(--color-stone-900); }
-  .cv-photo { width: 5.5rem; aspect-ratio: 1; object-fit: cover; background: var(--color-stone-200); }
+  /* Read top to bottom: name, title, focus, then one row of contacts.
+     The photo sits to the right, after the name. */
+  .cv-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "name photo" "title title" "focus focus" "contact contact";
+    column-gap: 1.25rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid var(--color-stone-900);
+  }
+  .cv-name { grid-area: name; align-self: center; }
+  .cv-title { grid-area: title; }
+  .cv-focus { grid-area: focus; }
+  .cv-photo { grid-area: photo; align-self: center; width: 4.5rem; aspect-ratio: 1; object-fit: cover; background: var(--color-stone-200); }
   .cv-name { font-family: var(--font-serif); font-weight: 400; font-size: clamp(2.5rem, 6vw, 3.75rem); line-height: 1; letter-spacing: -0.02em; }
   .cv-title { margin-top: 0.6rem; font-size: 1.0625rem; font-weight: 600; color: var(--color-stone-900); }
   .cv-focus { margin-top: 0.2rem; font-size: 0.9375rem; color: var(--color-stone-600); }
-  .cv-contact { grid-column: 1 / -1; font-size: 0.875rem; line-height: 1.7; color: var(--color-stone-700); }
+  .cv-contact { grid-area: contact; margin-top: 1.1rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; font-size: 0.875rem; line-height: 1.5; color: var(--color-stone-700); }
+  .cv-contact li { display: inline-flex; align-items: center; gap: 0.5rem; }
+  .cv-contact :global(svg) { width: 1rem; height: 1rem; flex: none; color: var(--color-zapier-ink); }
 
   .cv-intro { margin-top: 1.5rem; }
   .cv-kicker { font-size: 0.875rem; font-weight: 700; color: var(--color-stone-900); }
   .cv-summary { margin-top: 0.5rem; max-width: 48rem; font-size: 1rem; line-height: 1.65; color: var(--color-stone-700); text-wrap: pretty; }
+  .cv-summary p + p { margin-top: 0.6em; }
 
   .cv-section { margin-top: 2.25rem; }
   .cv-h { font-size: 1rem; font-weight: 700; color: var(--color-zapier-ink); padding-bottom: 0.5rem; border-bottom: 1px solid var(--color-stone-200); margin-bottom: 1.1rem; }
@@ -164,11 +187,15 @@ const abs = (path) => new URL(path, origin).href;
   .cv-note a { color: var(--color-stone-900); font-weight: 600; }
 
   @media (min-width: 768px) {
-    .cv-head { grid-template-columns: auto minmax(0, 1fr) auto; gap: 1.75rem; }
-    .cv-photo { width: 7.5rem; }
-    .cv-contact { grid-column: auto; text-align: right; }
+    .cv-head { grid-template-areas: "name photo" "title photo" "focus photo" "contact photo"; grid-template-rows: auto auto auto 1fr; column-gap: 2.5rem; }
+    .cv-photo { width: 8rem; }
     .cv-row { grid-template-columns: 10.5rem minmax(0, 1fr); gap: 1.5rem; }
     .cv-note { margin-left: 12rem; }
+    /* Wide enough here for even word spacing, as on the PDF and the
+       submitted resume. Full width, so its justified right edge lines up
+       with the rule and the contact column. Phones keep it ragged-right:
+       justified text at that width opens wide gaps between words. */
+    .cv-summary { max-width: none; text-align: justify; }
   }
 
   /* Print. Two pages, black on white, the CV's own two-column rows.
@@ -177,15 +204,18 @@ const abs = (path) => new URL(path, origin).href;
      than two pages. */
   @media print {
     .cv { max-width: none; padding: 0; border: 0; box-shadow: none; background: transparent; color: var(--print-ink); font-size: 9.5pt; }
-    .cv-head { grid-template-columns: 24mm minmax(0, 1fr) auto; gap: 6mm; padding-bottom: 8pt; border-bottom-width: 1.5pt; border-color: var(--print-ink); break-inside: avoid; }
-    .cv-photo { width: 24mm; }
+    .cv-head { grid-template-areas: "name photo" "title photo" "focus photo" "contact photo"; grid-template-rows: auto auto auto 1fr; column-gap: 8mm; padding-bottom: 8pt; border-bottom-width: 1.5pt; border-color: var(--print-ink); break-inside: avoid; }
+    .cv-photo { width: 25mm; }
     .cv-name { font-size: 26pt; }
     .cv-title { margin-top: 3pt; font-size: 11pt; color: var(--print-ink); }
     .cv-focus { margin-top: 1pt; font-size: 9.5pt; color: var(--print-ink-3); }
-    .cv-contact { grid-column: auto; text-align: right; font-size: 8.75pt; line-height: 1.5; color: var(--print-ink-2); }
+    .cv-contact { margin-top: 6pt; gap: 2pt 13pt; font-size: 8.75pt; line-height: 1.5; color: var(--print-ink-2); }
+    .cv-contact li { gap: 4pt; }
+    .cv-contact :global(svg) { width: 9pt; height: 9pt; color: var(--print-accent-2); }
     .cv-intro { margin-top: 9pt; break-inside: avoid; }
     .cv-kicker { font-size: 9.5pt; color: var(--print-ink); }
     .cv-summary { margin-top: 3pt; max-width: none; font-size: 9.75pt; line-height: 1.45; color: var(--print-ink-2); text-align: justify; hyphens: none; }
+    .cv-summary p + p { margin-top: 3pt; }
     .cv-section { margin-top: 13pt; }
     .cv-h { font-size: 10pt; margin-bottom: 6pt; padding-bottom: 3pt; color: var(--print-accent); border-color: var(--print-rule); break-after: avoid; }
     .cv-skills { gap: 3pt; break-inside: avoid; }

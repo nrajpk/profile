@@ -13,8 +13,12 @@ export const cvIntro = {
   headline: person.title,
   focus: ['SEO', 'MarTech & CRM', 'Analytics', 'AI & Automation'],
   kicker: 'Digital Platforms · Search & Discoverability · MarTech',
-  summary:
-    'Digital platforms and MarTech professional with 10 years across website management, search, CRM and performance marketing in the UAE and international markets. I lead website re-platforming, UX and conversion optimisation, technical SEO, structured data and hreflang for multilingual sites (Ahrefs, SEMrush, Screaming Frog, Search Console), analytics and tracking (Google Analytics, GTM, Power BI), and custom CRM builds as Product Owner. Hands-on with AI and automation, from Python and API data workflows to AI-generated content, with a strong interest in how AI-powered search is changing the way people discover brands and destinations.',
+  // The profile, one paragraph per sentence: who, what he leads, AI.
+  summary: [
+    'Digital platforms and MarTech professional with 10 years across website management, search, CRM and performance marketing in the UAE and international markets.',
+    'I lead website re-platforming, UX and conversion optimisation, technical SEO, structured data and hreflang for multilingual sites (Ahrefs, SEMrush, Screaming Frog, Search Console), analytics and tracking (Google Analytics, GTM, Power BI), and custom CRM builds as Product Owner.',
+    'Hands-on with AI and automation, from Python and API data workflows to AI-generated content, with a strong interest in how AI-powered search is changing the way people discover brands and destinations.',
+  ],
 };
 
 // The downloadable CV, rendered from /cv by `npm run cv:pdf`.

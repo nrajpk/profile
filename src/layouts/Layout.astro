@@ -10,7 +10,7 @@ import { education } from '../data/career.js';
 
 const {
   title = `${person.name} | ${person.title}`,
-  description = `${person.name}, ${person.title.toLowerCase()} in the UAE. ${person.summary}`,
+  description = `${person.name}: ${person.title}, UAE. ${person.summary}`,
   image = '/og.png',
   jsonld = [],
 } = Astro.props;
@@ -50,7 +50,7 @@ const graph = JSON.stringify({
       address: { '@type': 'PostalAddress', addressCountry: 'AE' },
       alumniOf: { '@type': 'CollegeOrUniversity', name: education.school },
       knowsLanguage: 'en',
-      knowsAbout: ['Growth engineering', 'Marketing operations', 'CRM workflows', 'Data pipelines', 'Paid acquisition', 'Analytics'],
+      knowsAbout: ['Website management', 'Technical SEO', 'Multilingual SEO', 'Structured data', 'Analytics and tracking', 'CRM', 'Marketing automation', 'Paid acquisition'],
     },
     ...(path === '/about'
       ? [{

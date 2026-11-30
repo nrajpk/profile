@@ -5,7 +5,7 @@
 //   npm run cv:pdf
 //
 // Builds the site, serves it locally, prints the page at A4 with the page's
-// own print styles, refuses to write anything but a single page, and saves
+// own print styles, refuses to write more than two pages, and saves
 // the file into public/ so the next deploy ships it. Run it after changing
 // career, project or contact data, then commit the PDF.
 //
@@ -107,12 +107,12 @@ try {
 
   const pdf = Buffer.from(data, 'base64');
   const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
-  if (pages !== 1) throw new Error(`the CV rendered to ${pages} pages; tighten the print styles in src/pages/cv.astro`);
+  if (pages < 1 || pages > 2) throw new Error(`the CV rendered to ${pages} pages; tighten the print styles in src/pages/cv.astro`);
 
   writeFileSync(join('public', cvPdf), pdf);
   // The build above ran before this file existed; keep dist/ in step too.
   if (existsSync('dist')) writeFileSync(join('dist', cvPdf), pdf);
-  console.log(`cv:pdf — wrote public/${cvPdf} (1 page, ${Math.round(pdf.length / 1024)} KB). Commit it; the next deploy ships it.`);
+  console.log(`cv:pdf — wrote public/${cvPdf} (${pages} page${pages === 1 ? '' : 's'}, ${Math.round(pdf.length / 1024)} KB). Commit it; the next deploy ships it.`);
 } catch (error) {
   console.error(`cv:pdf — ${error.message}`);
   process.exitCode = 1;

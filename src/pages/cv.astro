@@ -1,32 +1,29 @@
 ---
 // The CV, built from the same data as the rest of the site so it never
-// drifts: person and contact (site.js), roles and education (career.js),
-// case studies (projects.js), the marketing craft (systems.js).
+// drifts: person, contact and the CV's headline and profile (site.js),
+// roles, skills and education (career.js). Its content follows the CV
+// Nikhil submits with applications.
 // The download is a pre-rendered PDF so every visitor gets the identical
 // file whatever their print settings. After changing any of that data, run
 // `npm run cv:pdf` to regenerate public/<Name>-CV.pdf, and commit it.
-// Printing this page directly also fits one page on A4 or US Letter.
+// Printing this page directly gives two A4 or US Letter pages.
 import Layout from '../layouts/Layout.astro';
-import { person, contact, cvPdf } from '../data/site.js';
-import { roles, education } from '../data/career.js';
-import { projects } from '../data/projects.js';
-import { craft } from '../data/systems.js';
+import { person, contact, cvPdf, cvIntro } from '../data/site.js';
+import { roles, skills, education } from '../data/career.js';
 
 const origin = Astro.site ?? new URL('https://www.nrajpk.com');
 const site = origin.host.replace(/^www\./, '');
 // Absolute links, so they still work inside the downloaded PDF.
 const abs = (path) => new URL(path, origin).href;
-const marketing = new Set(['LinkedIn Ads', 'CRM Workflows', 'Custom CRM', 'Vercel', 'PyMuPDF']);
-const systems = [...new Set([...roles[0].tools, ...projects.flatMap((p) => p.tools), 'Airtable', 'LLM APIs', 'REST / webhooks'])].filter((t) => !marketing.has(t));
 ---
 
 <Layout
-  title={`CV: ${person.name}, ${person.title}`}
-  description={`${person.name}'s CV: ${person.title.toLowerCase()} in the UAE. ${roles.length} roles since 2016, ${projects.length} production systems, ${education.degree}.`}
+  title={`CV: ${person.name}, ${cvIntro.headline}`}
+  description={`${person.name}'s CV: digital platforms and discoverability in the UAE. SEO, MarTech and CRM, analytics, AI and automation across ${roles.length} roles since 2016.`}
 >
   <main id="main" class="max-w-7xl mx-auto px-5 md:px-8 pt-28 md:pt-36 pb-24">
     <div class="no-print max-w-[60rem] mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-      <p class="text-sm text-stone-600 max-w-md">One page. Every system on it has a full write-up on this site.</p>
+      <p class="text-sm text-stone-600 max-w-md">Two pages. The systems on it have full write-ups on this site.</p>
       <div class="flex flex-wrap gap-3">
         <a href={`/${cvPdf}`} download={cvPdf} class="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-stone-900 text-white text-sm font-semibold hover:bg-zapier-ink transition-colors">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14" /></svg>
@@ -41,63 +38,75 @@ const systems = [...new Set([...roles[0].tools, ...projects.flatMap((p) => p.too
         <img class="cv-photo" src="/photos/headshot.webp" alt={`${person.name} at a desk, smiling, hands clasped`} width="480" height="480" fetchpriority="high" />
         <div>
           <h1 class="cv-name">{person.name}</h1>
-          <p class="cv-title">{person.title} · {contact.location}</p>
+          <p class="cv-title">{cvIntro.headline}</p>
+          <p class="cv-focus">{cvIntro.focus.join(' · ')}</p>
         </div>
         <ul class="cv-contact">
           <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
           <li><a href={contact.linkedin}>{contact.linkedin.replace(/^https:\/\/www\./, '')}</a></li>
           <li><a href={abs('/')}>{site}</a></li>
+          <li>{contact.location}</li>
         </ul>
       </header>
 
-      <p class="cv-summary">{person.summary}</p>
+      <section class="cv-intro" aria-labelledby="cv-profile">
+        <h2 id="cv-profile" class="cv-kicker">{cvIntro.kicker}</h2>
+        <p class="cv-summary">{cvIntro.summary}</p>
+      </section>
 
-      <div class="cv-body">
-        <section aria-labelledby="cv-experience">
-          <h2 id="cv-experience" class="cv-h">Experience</h2>
-          <ol class="cv-roles">
-            {roles.map((job) => (
-              <li class="cv-role">
-                <div class="cv-role-head">
-                  <h3><span class="cv-role-title">{job.role}</span><span class="sr-only">, </span><span class="cv-company">{job.company}</span></h3>
-                  <p class="cv-when">{job.period}</p>
-                </div>
-                <p class="cv-where">{job.location} · {job.sector}</p>
+      <section class="cv-section" aria-labelledby="cv-skills">
+        <h2 id="cv-skills" class="cv-h">Technical skills</h2>
+        <dl class="cv-skills">
+          {skills.map((s) => (
+            <div>
+              <dt>{s.group}</dt>
+              <dd>{s.items.join(', ')}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section class="cv-section" aria-labelledby="cv-experience">
+        <h2 id="cv-experience" class="cv-h">Work experience</h2>
+        <ol class="cv-roles">
+          {roles.map((job) => (
+            <li class="cv-row">
+              <div class="cv-meta">
+                <p class="cv-when">{job.period}</p>
+                <p class="cv-where">{job.location}</p>
+              </div>
+              <div>
+                <h3 class="cv-role-head">
+                  <span class="cv-role-title">{job.role}</span><span class="sr-only">, </span>
+                  <span class="cv-company">{job.company} <span class="cv-sector">({job.sector})</span></span>
+                </h3>
                 <ul class="cv-points">
-                  {job.highlights.map((point) => <li>{point}</li>)}
+                  {job.highlights.map((point) => (
+                    <li>
+                      <strong>{point.href ? <a href={abs(point.href)}>{point.lead}</a> : point.lead}:</strong>{' '}{point.text}
+                    </li>
+                  ))}
                 </ul>
-              </li>
-            ))}
-          </ol>
-        </section>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p class="cv-note">Full write-ups of these systems: <a href={abs('/work/')}>{site}/work</a></p>
+      </section>
 
-        <aside class="cv-side">
-          <section aria-labelledby="cv-cases">
-            <h2 id="cv-cases" class="cv-h">Case studies</h2>
-            <ul class="cv-list cv-cases">
-              {projects.map((p) => (
-                <li>
-                  <a href={abs(p.href)}>{p.title}</a>
-                  <span>{p.after}</span>
-                </li>
-              ))}
-            </ul>
-            <p class="cv-note"><a href={abs('/work/')}>{site}/work</a></p>
-          </section>
-          <section aria-labelledby="cv-marketing">
-            <h2 id="cv-marketing" class="cv-h">Marketing</h2>
-            <p class="cv-tags">{craft.join(", ")}</p>
-          </section>
-          <section aria-labelledby="cv-systems">
-            <h2 id="cv-systems" class="cv-h">Systems</h2>
-            <p class="cv-tags">{systems.join(", ")}</p>
-          </section>
-          <section aria-labelledby="cv-education">
-            <h2 id="cv-education" class="cv-h">Education</h2>
-            <p class="cv-tags"><strong>{education.degree}</strong><br />{education.school}, {education.year}</p>
-          </section>
-        </aside>
-      </div>
+      <section class="cv-section" aria-labelledby="cv-education">
+        <h2 id="cv-education" class="cv-h">Education</h2>
+        <div class="cv-row">
+          <div class="cv-meta">
+            <p class="cv-when">{education.period}</p>
+            <p class="cv-where">{education.location}</p>
+          </div>
+          <h3 class="cv-role-head">
+            <span class="cv-role-title">{education.degree}</span><span class="sr-only">, </span>
+            <span class="cv-company">{education.school}</span>
+          </h3>
+        </div>
+      </section>
     </article>
   </main>
 </Layout>
@@ -118,91 +127,83 @@ const systems = [...new Set([...roles[0].tools, ...projects.flatMap((p) => p.too
   .cv-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.25rem; align-items: end; padding-bottom: 1.5rem; border-bottom: 2px solid var(--color-stone-900); }
   .cv-photo { width: 5.5rem; aspect-ratio: 1; object-fit: cover; background: var(--color-stone-200); }
   .cv-name { font-family: var(--font-serif); font-weight: 400; font-size: clamp(2.5rem, 6vw, 3.75rem); line-height: 1; letter-spacing: -0.02em; }
-  .cv-title { margin-top: 0.6rem; font-size: 1.0625rem; color: var(--color-stone-700); }
+  .cv-title { margin-top: 0.6rem; font-size: 1.0625rem; font-weight: 600; color: var(--color-stone-900); }
+  .cv-focus { margin-top: 0.2rem; font-size: 0.9375rem; color: var(--color-stone-600); }
   .cv-contact { grid-column: 1 / -1; font-size: 0.875rem; line-height: 1.7; color: var(--color-stone-700); }
-  .cv-summary { margin-top: 1.5rem; max-width: 46rem; font-size: 1.0625rem; line-height: 1.6; color: var(--color-stone-700); }
 
-  .cv-body { margin-top: 2.5rem; display: grid; gap: 2.5rem; }
+  .cv-intro { margin-top: 1.5rem; }
+  .cv-kicker { font-size: 0.875rem; font-weight: 700; color: var(--color-stone-900); }
+  .cv-summary { margin-top: 0.5rem; max-width: 48rem; font-size: 1rem; line-height: 1.65; color: var(--color-stone-700); text-wrap: pretty; }
+
+  .cv-section { margin-top: 2.25rem; }
   .cv-h { font-size: 1rem; font-weight: 700; color: var(--color-zapier-ink); padding-bottom: 0.5rem; border-bottom: 1px solid var(--color-stone-200); margin-bottom: 1.1rem; }
 
-  .cv-roles { display: grid; gap: 1.6rem; }
-  .cv-role-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 0.25rem 1rem; }
-  .cv-role-head h3 { font-size: 1rem; font-weight: 500; }
+  .cv-skills { display: grid; gap: 0.6rem; }
+  .cv-skills dt { display: inline; font-weight: 700; color: var(--color-stone-900); }
+  .cv-skills dt::after { content: ": "; }
+  .cv-skills dd { display: inline; color: var(--color-stone-700); }
+  .cv-skills div { font-size: 0.9375rem; line-height: 1.55; }
+
+  .cv-roles { display: grid; gap: 1.75rem; }
+  .cv-row { display: grid; gap: 0.35rem; }
+  .cv-when { font-size: 0.875rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--color-stone-700); }
+  .cv-where { font-size: 0.875rem; color: var(--color-stone-600); }
+  .cv-role-head { font-size: 1rem; font-weight: 500; line-height: 1.4; }
   .cv-role-title { display: block; font-weight: 700; }
-  .cv-company { display: block; }
-  .cv-when { font-size: 0.875rem; font-variant-numeric: tabular-nums; color: var(--color-stone-600); white-space: nowrap; }
-  .cv-where { margin-top: 0.15rem; font-size: 0.875rem; color: var(--color-stone-600); }
-  .cv-points { margin-top: 0.6rem; display: grid; gap: 0.35rem; }
+  .cv-company { display: block; color: var(--color-stone-700); }
+  .cv-sector { color: var(--color-stone-600); }
+  .cv-points { margin-top: 0.65rem; display: grid; gap: 0.45rem; }
   /* The bullet is a typeset character, not a painted dot: browsers drop
      background colours when printing, and Chrome clips hanging list
      markers in print. Text always prints. */
-  .cv-points li { position: relative; padding-left: 1rem; font-size: 0.9375rem; line-height: 1.5; color: var(--color-stone-700); }
+  .cv-points li { position: relative; padding-left: 1rem; font-size: 0.9375rem; line-height: 1.55; color: var(--color-stone-700); text-wrap: pretty; }
   .cv-points li::before { content: "•"; position: absolute; left: 0.1rem; top: 0; color: var(--color-zapier); font-weight: 700; }
-
-  .cv-side { display: grid; gap: 2rem; align-content: start; }
-  .cv-list { display: grid; gap: 0.9rem; }
-  .cv-cases li { display: grid; gap: 0.2rem; }
-  .cv-cases a { font-weight: 600; font-size: 0.9375rem; line-height: 1.3; }
-  .cv-cases span { font-size: 0.875rem; line-height: 1.45; color: var(--color-stone-600); }
-  .cv-note { margin-top: 0.75rem; font-size: 0.8125rem; color: var(--color-stone-600); }
-  .cv-tags { font-size: 0.875rem; line-height: 1.65; color: var(--color-stone-700); }
+  .cv-points strong { font-weight: 600; color: var(--color-stone-900); }
+  .cv-points a { text-decoration: underline; text-decoration-color: var(--color-stone-300); text-underline-offset: 3px; }
+  .cv-note { margin-top: 1.25rem; font-size: 0.875rem; color: var(--color-stone-600); }
+  .cv-note a { color: var(--color-stone-900); font-weight: 600; }
 
   @media (min-width: 768px) {
     .cv-head { grid-template-columns: auto minmax(0, 1fr) auto; gap: 1.75rem; }
     .cv-photo { width: 7.5rem; }
     .cv-contact { grid-column: auto; text-align: right; }
-    .cv-body { grid-template-columns: minmax(0, 1fr) 16.5rem; gap: 3rem; }
+    .cv-row { grid-template-columns: 10.5rem minmax(0, 1fr); gap: 1.5rem; }
+    .cv-note { margin-left: 12rem; }
   }
 
-  /* Print. Always one page, black on white, two columns.
-     The base sizes fit the tightest common setup (US Letter with 1-inch
-     margins: 165 x 229mm). When the page has room (A4 or Letter with normal
-     margins, and the downloadable PDF) the second block sets roomier type.
-     Re-measure both after adding content. */
+  /* Print. Two pages, black on white, the CV's own two-column rows.
+     Sized for A4 with the site's 12 x 14mm margins; US Letter also fits two
+     pages. Re-measure after adding content: `npm run cv:pdf` refuses more
+     than two pages. */
   @media print {
-    .cv { max-width: none; padding: 0; border: 0; box-shadow: none; background: transparent; color: var(--print-ink); font-size: 9pt; }
-    .cv-head { grid-template-columns: 21mm minmax(0, 1fr) auto; gap: 5mm; padding-bottom: 6pt; border-bottom-width: 1.5pt; border-color: var(--print-ink); break-inside: avoid; }
-    .cv-photo { width: 21mm; }
-    .cv-name { font-size: 23pt; }
-    .cv-title { margin-top: 2pt; font-size: 10.5pt; color: var(--print-ink-2); }
-    .cv-contact { grid-column: auto; text-align: right; font-size: 8.25pt; line-height: 1.45; color: var(--print-ink-2); }
-    .cv-summary { margin-top: 7pt; max-width: none; font-size: 9.5pt; line-height: 1.4; color: var(--print-ink-2); }
-    .cv-body { margin-top: 10pt; grid-template-columns: minmax(0, 1fr) 30%; gap: 7mm; }
-    .cv-h { font-size: 8.5pt; margin-bottom: 5pt; padding-bottom: 2.5pt; color: var(--print-accent); border-color: var(--print-rule); }
-    .cv-roles { gap: 8pt; }
-    .cv-role, .cv-side section { break-inside: avoid; }
-    .cv-role-head h3 { font-size: 9.5pt; line-height: 1.3; }
-    .cv-when, .cv-where { font-size: 8.25pt; color: var(--print-ink-4); }
-    .cv-where { margin-top: 1pt; }
-    .cv-points { margin-top: 2.5pt; gap: 1pt; }
-    .cv-points li { font-size: 9pt; line-height: 1.33; color: var(--print-ink); padding-left: 9pt; }
+    .cv { max-width: none; padding: 0; border: 0; box-shadow: none; background: transparent; color: var(--print-ink); font-size: 9.5pt; }
+    .cv-head { grid-template-columns: 24mm minmax(0, 1fr) auto; gap: 6mm; padding-bottom: 8pt; border-bottom-width: 1.5pt; border-color: var(--print-ink); break-inside: avoid; }
+    .cv-photo { width: 24mm; }
+    .cv-name { font-size: 26pt; }
+    .cv-title { margin-top: 3pt; font-size: 11pt; color: var(--print-ink); }
+    .cv-focus { margin-top: 1pt; font-size: 9.5pt; color: var(--print-ink-3); }
+    .cv-contact { grid-column: auto; text-align: right; font-size: 8.75pt; line-height: 1.5; color: var(--print-ink-2); }
+    .cv-intro { margin-top: 9pt; break-inside: avoid; }
+    .cv-kicker { font-size: 9.5pt; color: var(--print-ink); }
+    .cv-summary { margin-top: 3pt; max-width: none; font-size: 9.75pt; line-height: 1.45; color: var(--print-ink-2); text-align: justify; hyphens: none; }
+    .cv-section { margin-top: 13pt; }
+    .cv-h { font-size: 10pt; margin-bottom: 6pt; padding-bottom: 3pt; color: var(--print-accent); border-color: var(--print-rule); break-after: avoid; }
+    .cv-skills { gap: 3pt; break-inside: avoid; }
+    .cv-skills div { font-size: 9.25pt; line-height: 1.42; }
+    .cv-skills dt { color: var(--print-ink); }
+    .cv-skills dd { color: var(--print-ink-2); }
+    .cv-roles { gap: 11pt; }
+    .cv-row { grid-template-columns: 32mm minmax(0, 1fr); gap: 4mm; }
+    .cv-when { font-size: 8.75pt; color: var(--print-ink-2); white-space: nowrap; }
+    .cv-where { font-size: 8.75pt; color: var(--print-ink-4); }
+    .cv-role-head { font-size: 9.75pt; line-height: 1.35; break-after: avoid; }
+    .cv-company { color: var(--print-ink-2); }
+    .cv-sector { color: var(--print-ink-4); }
+    .cv-points { margin-top: 4pt; gap: 2.5pt; }
+    .cv-points li { font-size: 9.25pt; line-height: 1.42; color: var(--print-ink-2); padding-left: 9pt; break-inside: avoid; }
     .cv-points li::before { left: 0.5pt; color: var(--print-accent-2); }
-    .cv-side { gap: 9pt; }
-    .cv-list { gap: 4.5pt; }
-    .cv-cases li { gap: 1pt; }
-    .cv-cases a { font-size: 9pt; }
-    .cv-cases span, .cv-tags, .cv-note { font-size: 8.5pt; line-height: 1.36; color: var(--print-ink-3); }
-    .cv-note { margin-top: 5pt; }
-  }
-
-  @media print and (min-height: 250mm) and (min-width: 175mm) {
-    .cv-head { grid-template-columns: 25mm minmax(0, 1fr) auto; gap: 6mm; padding-bottom: 9pt; }
-    .cv-photo { width: 25mm; }
-    .cv-name { font-size: 27pt; }
-    .cv-title { margin-top: 3pt; font-size: 11pt; }
-    .cv-contact { font-size: 8.75pt; line-height: 1.5; }
-    .cv-summary { margin-top: 10pt; font-size: 10.25pt; line-height: 1.45; }
-    .cv-body { margin-top: 14pt; gap: 8mm; }
-    .cv-h { font-size: 8.75pt; margin-bottom: 7pt; padding-bottom: 3pt; }
-    .cv-roles { gap: 12pt; }
-    .cv-role-head h3 { font-size: 10.25pt; }
-    .cv-when, .cv-where { font-size: 8.75pt; }
-    .cv-where { margin-top: 1.5pt; }
-    .cv-points { margin-top: 4pt; gap: 2pt; }
-    .cv-points li { font-size: 9.5pt; line-height: 1.42; padding-left: 10pt; }
-    .cv-side { gap: 12pt; }
-    .cv-list { gap: 6pt; }
-    .cv-cases a { font-size: 9.5pt; }
-    .cv-cases span, .cv-tags, .cv-note { font-size: 9pt; line-height: 1.42; }
+    .cv-points strong { color: var(--print-ink); }
+    .cv-note { margin-top: 8pt; margin-left: 36mm; font-size: 8.75pt; color: var(--print-ink-3); }
+    .cv-note a { color: var(--print-ink) !important; }
   }
 </style>

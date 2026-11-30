@@ -3,7 +3,7 @@ import CaseStudy from '../../components/CaseStudy.astro';
 
 // FACTS FROM THE REPOSITORY README AND SCHEMA — July 2026.
 const facts = {
-  asOf: 'July 2026 — deployed build',
+  asOf: 'July 2026, deployed build',
   stages: 14,
   writeRoles: 2,
   dbViews: 5,
@@ -15,44 +15,44 @@ const decisions = [
     n: '01',
     title: 'Status is a position on a rail, not a remark',
     what: 'Every vehicle sits at one of 14 defined production stages. The dashboard renders the rail per vehicle and per lot; stage distribution views roll it up per project.',
-    whyNot: 'The previous tracker died by free-text: "almost done, waiting on glass" means nothing you can aggregate. The system\'s stated core principle is that free-form remarks must never become the status system again — that is how Excel escaped containment the first time.',
+    whyNot: 'The previous tracker died by free-text: "almost done, waiting on glass" means nothing you can aggregate. The system\'s stated core principle is that free-form remarks must never become the status system again. That is how Excel escaped containment the first time.',
   },
   {
     n: '02',
     title: 'Almost everyone can look; almost no one can touch',
-    what: 'Viewer and production-user roles get full diagnostic dashboards. The Update and New Order surfaces are restricted to production-head roles (admin, production_manager) — two roles, out of everyone.',
-    whyNot: 'Shared-write is what corrupted the spreadsheet era: every editor a potential source of fiction. Inverting the default — universal read, near-zero write — keeps the data trustworthy enough that management actually uses the dashboard instead of phoning the factory floor.',
+    what: 'Viewer and production-user roles get full diagnostic dashboards. The Update and New Order surfaces are restricted to production-head roles (admin, production_manager): two roles, out of everyone.',
+    whyNot: 'Shared-write is what corrupted the spreadsheet era: every editor a potential source of fiction. Inverting the default (universal read, near-zero write) keeps the data trustworthy enough that management actually uses the dashboard instead of phoning the factory floor.',
   },
   {
     n: '03',
     title: 'The database enforces the rules, not the UI',
-    what: 'Reads go through dedicated views (KPIs, project summary, vehicle status, stage distribution, open decisions). Writes only happen through RPCs — create_project_with_units, update_vehicle_stage, bulk_update_vehicle_stage.',
+    what: 'Reads go through dedicated views (KPIs, project summary, vehicle status, stage distribution, open decisions). Writes only happen through RPCs: create_project_with_units, update_vehicle_stage, bulk_update_vehicle_stage.',
     whyNot: 'UI-enforced rules last until the next UI. Pushing integrity into the database layer means no client, script, or future rewrite can put a vehicle in an impossible state. The frontend is deliberately replaceable; the contract is not.',
   },
   {
     n: '04',
-    title: 'Units are the primitive — again',
+    title: 'Units are the primitive, again',
     what: 'Projects decompose into vehicle- and lot-level production paths; KPIs and status counts are split by units. The same unit-first modeling as the CRM, applied downstream.',
-    whyNot: 'A project-level "70% complete" hides which specific vehicles are stuck at which stage. Contract deadlines are per unit delivered, so the tracking primitive matches the contractual one — consistent with how every system I own models this business.',
+    whyNot: 'A project-level "70% complete" hides which specific vehicles are stuck at which stage. Contract deadlines are per unit delivered, so the tracking primitive matches the contractual one, consistent with how every system I own models this business.',
   },
   {
     n: '05',
     title: 'A decision dashboard, not just a status dashboard',
-    what: 'Open decisions are a first-class view — the things awaiting a human call surface on their own panel instead of hiding inside status notes.',
+    what: 'Open decisions are a first-class view: the things awaiting a human call surface on their own panel instead of hiding inside status notes.',
     whyNot: 'Production stalls are usually decision stalls. Tracking the stage tells you where a vehicle is; tracking open decisions tells you why it isn\'t moving. The second question is the one management meetings are actually about.',
   },
   {
     n: '06',
     title: 'Calm UI, strict security hygiene',
-    what: 'Apple-style light dashboard language: restrained status colors, segmented navigation, a large calm operational header. Browser-exposed config carries publishable keys only — service-role keys are explicitly barred from the frontend environment.',
-    whyNot: 'An ops room screen read twenty times a day earns calm design; alarm-colored dashboards train people to ignore them. And the key discipline is the difference between "works in the demo" and "safe to deploy" — written into the setup docs so it survives handover.',
+    what: 'Apple-style light dashboard language: restrained status colors, segmented navigation, a large calm operational header. Browser-exposed config carries publishable keys only. Service-role keys are explicitly barred from the frontend environment.',
+    whyNot: 'An ops room screen read twenty times a day earns calm design; alarm-colored dashboards train people to ignore them. And the key discipline is the difference between "works in the demo" and "safe to deploy", written into the setup docs so it survives handover.',
   },
 ];
 
 const pipeline = [
   'New order created with project + unit breakdown (RPC, production head only)',
   'Vehicles / lots enter the 14-stage production rail',
-  'Stage updates via single or bulk RPC — no free-form status',
+  'Stage updates via single or bulk RPC, no free-form status',
   'Views aggregate: KPIs, project summary, stage distribution',
   'Open decisions surfaced on the decision dashboard',
   'All roles diagnose from the same live picture',
@@ -63,11 +63,11 @@ const stack = ['Next.js', 'Supabase (Postgres, RLS, RPC)', 'Vercel', 'React'];
 
 <CaseStudy
   slug="production-tracker"
-  title="Production Tracker — System Breakdown | Nikhil Raj PK"
+  title="Production Tracker: System Breakdown | Nikhil Raj PK"
   description="A Supabase-backed production console for armoured vehicle manufacturing: a 14-stage production rail, near-zero write access, database-enforced integrity, and a decision dashboard. Built to keep Excel from escaping containment again."
   headline="A production console built on one lesson:"
   headlineQuiet="never let remarks become the status system."
-  lede={'Armoured vehicle production tracking used to live in spreadsheets where "status" was whatever the last editor typed. This system replaces it with a strict stage rail, near-zero write access, and integrity rules enforced by the database itself — closing the loop from sale to delivery.'}
+  lede={'Armoured vehicle production tracking used to live in spreadsheets where "status" was whatever the last editor typed. This system replaces it with a strict stage rail, near-zero write access, and integrity rules enforced by the database itself, closing the loop from sale to delivery.'}
   figures={{
     label: 'System facts',
     asOf: facts.asOf,
@@ -75,12 +75,12 @@ const stack = ['Next.js', 'Supabase (Postgres, RLS, RPC)', 'Vercel', 'React'];
       { value: facts.stages, label: 'Production stages' },
       { value: facts.writeRoles, label: 'Roles with write access' },
       { value: facts.dbViews, label: 'Read views' },
-      { value: facts.rpcs, label: 'Write RPCs — the only way in' },
+      { value: facts.rpcs, label: 'Write RPCs, the only way in' },
     ],
     note: 'Next.js frontend on a Supabase backend, deployed via Vercel. Vehicle- and lot-level production paths, per-unit status splits, project overview and decision dashboards. Production data and client details are not shown here.',
   }}
-  problem="Production status lived in spreadsheets: free-text remarks, no shared stage definitions, no way to aggregate where dozens of vehicles actually stood — and management decisions waiting on information that had to be collected by walking the floor."
-  constraint={'The replacement had to stay trustworthy under real organizational pressure — many viewers, strong incentives to "adjust" statuses, and delivery deadlines counted per unit. Trust was designed in structurally, not requested politely.'}
+  problem="Production status lived in spreadsheets: free-text remarks, no shared stage definitions, no way to aggregate where dozens of vehicles actually stood, and management decisions waiting on information that had to be collected by walking the floor."
+  constraint={'The replacement had to stay trustworthy under real organizational pressure: many viewers, strong incentives to "adjust" statuses, and delivery deadlines counted per unit. Trust was designed in structurally, not requested politely.'}
   sequence={{ title: 'The flow.', steps: pipeline }}
   decisionsTitle="Six decisions that define the system."
   decisionsIntro="Every one of them is a container for the same failure mode: data that drifts from reality the moment humans are busy."

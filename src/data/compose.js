@@ -154,6 +154,18 @@ export const chainStatus = {
   prototype: 'Prototype',
 };
 
+// One dot colour per status, used wherever a build shows its status.
+export const statusDot = {
+  live: "bg-live",
+  internal: "bg-zapier",
+  built: "bg-stone-700",
+  build: "bg-stone-500",
+  pilot: "bg-stone-400",
+  creative: "bg-stone-400",
+  prototype: "bg-stone-300",
+  concept: "bg-stone-300",
+};
+
 // Design decisions that show up again and again, with where each one lives.
 export const principles = [
   {

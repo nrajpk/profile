@@ -7,9 +7,9 @@ const ease = [0.16, 1, 0.3, 1];
 
 // --- 1. THE EYE MOTIF ---
 export const ArchitectEye = () => (
-  <div className="relative w-48 h-48 flex items-center justify-center group">
+  <div className="relative w-48 h-48 flex items-center justify-center" aria-hidden="true">
     <div className="absolute inset-0 border border-stone-300 rounded-full" />
-    <div className="absolute inset-4 border border-stone-400 border-dashed rounded-full group-hover:rotate-180 transition-transform duration-[10s] ease-linear" />
+    <div className="absolute inset-4 border border-stone-400 border-dashed rounded-full" />
     <div className="absolute inset-10 border border-stone-200 rounded-full" />
     <div className="absolute top-0 bottom-0 left-1/2 w-px bg-stone-200" />
     <div className="absolute left-0 right-0 top-1/2 h-px bg-stone-200" />
@@ -17,7 +17,7 @@ export const ArchitectEye = () => (
     <motion.div
       animate={{ scale: [1, 1.1, 1] }}
       transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-      className="relative z-10 bg-paper p-4 rounded-full border border-zapier/40 shadow-[0_10px_30px_-8px_rgba(255,79,0,0.35)]"
+      className="relative z-10 bg-paper p-4 rounded-full border border-zapier/40 shadow-[0_10px_30px_-8px_color-mix(in_srgb,var(--color-zapier)_35%,transparent)]"
     >
       <Eye className="text-zapier w-10 h-10" />
     </motion.div>
@@ -26,7 +26,7 @@ export const ArchitectEye = () => (
 
 // --- 2. ONE ASSET, EVERY PLACEMENT ---
 // A single composition re-cropped for each placement a campaign needs.
-// Built from this site's own portrait and palette — no stock imagery.
+// Built from this site's own portrait and palette, no stock imagery.
 const formats = [
   { id: "16:9", ratio: 16 / 9, use: "Web hero · video" },
   { id: "1:1", ratio: 1, use: "Feed post" },
@@ -48,7 +48,7 @@ export const FormatReframe = () => {
           layout
           transition={spring}
           style={{ aspectRatio: format.ratio, height: tall ? "88%" : "auto", width: tall ? "auto" : "88%" }}
-          className="relative bg-paper border border-stone-300 overflow-hidden shadow-[0_24px_50px_-24px_rgb(0_0_0/0.4)]"
+          className="relative bg-paper border border-stone-300 overflow-hidden shadow-[0_24px_50px_-24px_var(--shadow-ink)]"
         >
           <motion.div
             layout
@@ -162,18 +162,18 @@ export const ConversionOptimizerDemo = () => {
   return (
     <div className="relative w-full max-w-sm bg-stone-900 border border-stone-800 shadow-2xl rounded-[24px] p-4 flex flex-col gap-3">
       <div className="flex justify-between items-center mb-2 px-1">
-        <span className="font-mono text-[11px] text-stone-300 uppercase tracking-wider">
-          {isOptimized ? "Optimized_State" : "Base_Layout_v1"}
+        <span className="text-xs text-stone-300">
+
         </span>
         <div className="flex items-center gap-2">
-          <span className="font-mono text-[11px] text-stone-300">STATE:</span>
-          <span className={`font-mono text-[12px] font-bold transition-colors duration-700 ${isOptimized ? "text-emerald-400" : "text-stone-300"}`}>
-            {isOptimized ? "READY" : "BASE"}
+          <span className="text-xs text-stone-300">State:</span>
+          <span className={`text-xs font-bold transition-colors duration-700 ${isOptimized ? "text-live" : "text-stone-300"}`}>
+
           </span>
         </div>
       </div>
 
-      <div className={`grid gap-2 transition-all duration-700 ${isOptimized ? "grid-cols-2" : "grid-cols-1"}`}>
+      <div className={`grid gap-2 ${isOptimized ? "grid-cols-2" : "grid-cols-1"}`}>
         <motion.div layout transition={spring} className={`bg-stone-800 rounded-xl p-3 flex flex-col justify-center ${isOptimized ? "col-span-2 h-16" : "h-24"}`}>
           <div className="w-1/2 h-2 bg-stone-500 rounded-full mb-3" />
           <div className="w-full h-1 bg-stone-600 rounded-full mb-1.5" />
@@ -199,10 +199,10 @@ export const ConversionOptimizerDemo = () => {
       <button
         type="button"
         onClick={() => setIsOptimized(!isOptimized)}
-        className="mt-2 w-full py-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg font-mono text-[11px] text-white uppercase tracking-widest transition-colors flex justify-center items-center gap-2"
+        className="mt-2 w-full py-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg text-sm font-semibold text-white transition-colors flex justify-center items-center gap-2"
       >
-        <Activity size={11} className={isOptimized ? "text-emerald-400" : "text-stone-400"} />
-        {isOptimized ? "Revert Layout" : "Run Layout Check"}
+        <Activity size={14} aria-hidden="true" className={isOptimized ? "text-live" : "text-stone-400"} />
+        {isOptimized ? "Revert layout" : "Run layout check"}
       </button>
     </div>
   );

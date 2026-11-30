@@ -29,7 +29,7 @@ export default function HandoffChain({ chain }) {
   return (
     <div>
       <div className="relative">
-        {/* Rail — horizontal on desktop, vertical on small screens */}
+        {/* Rail: horizontal on desktop, vertical on small screens */}
         <div className="absolute bg-stone-200 lg:left-0 lg:right-0 lg:top-[13px] lg:h-px left-[13px] top-0 bottom-0 w-px lg:w-auto" />
         <motion.div
           className="absolute bg-zapier hidden lg:block left-0 top-[12px] h-[3px] origin-left w-full"
@@ -55,7 +55,7 @@ export default function HandoffChain({ chain }) {
                   className="group w-full text-left flex lg:block items-center gap-5 py-3 lg:py-0 lg:pr-4"
                 >
                   <span
-                    className={`relative shrink-0 flex h-[27px] w-[27px] items-center justify-center rounded-full border-2 transition-all duration-500 ${
+                    className={`relative shrink-0 flex h-[27px] w-[27px] items-center justify-center rounded-full border-2 transition-[color,background-color,border-color,transform] duration-500 ${
                       current
                         ? "bg-zapier border-zapier text-white scale-110"
                         : lit

@@ -4,7 +4,7 @@
 // their original wording until outcome figures exist to replace it.
 export const roles = [
   {
-    period: '2023 – Present',
+    period: '2023 to present',
     role: 'Marketing & Digital Transformation',
     company: 'Mahindra Emirates Vehicle Armouring',
     location: 'UAE, global markets',
@@ -20,7 +20,7 @@ export const roles = [
     tools: ['Python', 'Apify', 'n8n', 'Supabase', 'FastAPI', 'Power BI'],
   },
   {
-    period: '2022 – 2023',
+    period: '2022 to 2023',
     role: 'Digital Marketing Consultant',
     company: 'Coach2Reach Inc.',
     location: 'Remote',
@@ -34,7 +34,7 @@ export const roles = [
     tools: ['Google Ads', 'GA4', 'GTM'],
   },
   {
-    period: '2020 – 2021',
+    period: '2020 to 2021',
     role: 'Social Media Specialist',
     company: 'ChalksnSlate Media',
     location: 'India, hybrid',
@@ -48,7 +48,7 @@ export const roles = [
     tools: ['Meta Ads', 'Adobe Suite', 'Creative strategy'],
   },
   {
-    period: '2016 – 2020',
+    period: '2016 to 2020',
     role: 'Sr. Digital Marketing Associate',
     company: 'Markon Strategy Consulting',
     location: 'India, hybrid',

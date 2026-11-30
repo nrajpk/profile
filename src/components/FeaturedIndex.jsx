@@ -28,17 +28,17 @@ export default function FeaturedIndex({ projects }) {
               <div className="flex items-start justify-between gap-6">
                 <div className="min-w-0">
                   <h3
-                    className={`font-serif text-3xl md:text-[2.6rem] leading-[1.02] tracking-tight transition-all duration-500 lg:group-hover:translate-x-3 ${
+                    className={`font-serif text-3xl md:text-[2.6rem] leading-[1.02] tracking-tight transition-[color,transform] duration-500 lg:group-hover:translate-x-3 ${
                       active === i ? "lg:text-stone-900" : "lg:text-quiet"
                     }`}
                   >
                     {project.title}
                   </h3>
                   <p className="mt-3 text-stone-700 leading-relaxed max-w-xl">{project.after}</p>
-                  <p className="mt-2 text-sm text-stone-600">{project.tools.join(" · ")}</p>
+                  <p className="mt-2 text-sm text-stone-600">{project.tools.join(", ")}</p>
                 </div>
                 <span
-                  className={`mt-2 shrink-0 h-10 w-10 rounded-full border flex items-center justify-center transition-all duration-500 ${
+                  className={`mt-2 shrink-0 h-10 w-10 rounded-full border flex items-center justify-center transition-[color,background-color,border-color,transform] duration-500 ${
                     active === i
                       ? "lg:bg-zapier lg:border-zapier lg:text-white lg:rotate-0"
                       : "lg:-rotate-45"

@@ -78,8 +78,8 @@ const Board = ({ top, columns, foot }) => {
       ))}
       <g className="deal">
         <rect x="37" y="70" width="50" height="20" rx="4" className="hot" />
-        <rect x="43" y="77" width="26" height="2.5" rx="1.25" fill="#fff" opacity="0.9" />
-        <rect x="43" y="82.5" width="16" height="2.5" rx="1.25" fill="#fff" opacity="0.6" />
+        <rect x="43" y="77" width="26" height="2.5" rx="1.25" fill="var(--color-on-accent)" opacity="0.9" />
+        <rect x="43" y="82.5" width="16" height="2.5" rx="1.25" fill="var(--color-on-accent)" opacity="0.6" />
       </g>
       <line x1="30" y1="210" x2="370" y2="210" className="line" strokeWidth="1" />
       <text x="30" y="228">{foot}</text>
@@ -172,7 +172,7 @@ const Layers = ({ layers, foot }) => (
       return (
         <g key={label}>
           <rect x={60 + inset} y={y} width={280 - inset * 2} height="26" rx="5" className={i === 0 ? "hot cell" : "softer cell"} strokeWidth="1" style={{ "--i": i * 2 }} />
-          <text x="200" y={y + 17} textAnchor="middle" style={i === 0 ? { fill: "#fff" } : undefined}>{label}</text>
+          <text x="200" y={y + 17} textAnchor="middle" style={i === 0 ? { fill: "var(--color-on-accent)" } : undefined}>{label}</text>
         </g>
       );
     })}

@@ -2,14 +2,18 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import ProjectCover from "./ProjectCover.jsx";
+import useMotionOff from "./useMotionOff.js";
 
 const ease = [0.16, 1, 0.3, 1];
 
 // Hover or focus a row and the stage on the right redraws that system.
 // Below lg each row carries its own cover, so nothing depends on hover.
+// With animations paused or reduced motion preferred, the swap is instant.
 export default function FeaturedIndex({ projects }) {
   const [active, setActive] = useState(0);
   const current = projects[active];
+  const off = useMotionOff();
+  const still = { duration: 0 };
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
@@ -58,10 +62,10 @@ export default function FeaturedIndex({ projects }) {
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={current.slug}
-              initial={{ opacity: 0, clipPath: "inset(0 100% 0 0)" }}
+              initial={off ? false : { opacity: 0, clipPath: "inset(0 100% 0 0)" }}
               animate={{ opacity: 1, clipPath: "inset(0 0% 0 0)" }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.6, ease }}
+              exit={off ? { opacity: 1 } : { opacity: 0 }}
+              transition={off ? still : { duration: 0.6, ease }}
             >
               <ProjectCover kind={current.cover} />
             </motion.div>
@@ -70,10 +74,10 @@ export default function FeaturedIndex({ projects }) {
         <AnimatePresence mode="wait" initial={false}>
           <motion.p
             key={current.slug}
-            initial={{ opacity: 0, y: 8 }}
+            initial={off ? false : { opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.4, ease }}
+            exit={off ? { opacity: 1 } : { opacity: 0 }}
+            transition={off ? still : { duration: 0.4, ease }}
             className="mt-5 text-stone-600 leading-relaxed"
           >
             {current.desc}

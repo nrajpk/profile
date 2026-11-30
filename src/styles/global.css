@@ -22,9 +22,10 @@
 
 /* 1. TAILWIND v4 THEME (Variables) */
 @theme {
-  --font-sans: "Instrument Sans", sans-serif;
-  --font-serif: "Instrument Serif", serif;
-  --font-mono: "JetBrains Mono", monospace;
+  /* Self-hosted through the Astro Fonts API (astro.config.mjs). */
+  --font-sans: var(--font-instrument-sans), sans-serif;
+  --font-serif: var(--font-instrument-serif), serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
 
   --color-paper: #F9F8F6;
   --color-zapier: #FF4F00;

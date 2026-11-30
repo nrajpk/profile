@@ -25,7 +25,10 @@ const routes = [
 ];
 ---
 
-<Layout title={`${person.name} | ${person.title}`}>
+<Layout
+  title={`${person.name} | ${person.title}, UAE`}
+  description="Growth engineer in the UAE, building the systems growth runs on: B2G outbound with human approval, a custom CRM, tender compliance and production tracking."
+>
   <main id="main" class="relative overflow-x-clip">
     <HeroStage client:load name={person.name} title={person.title} location={contact.location} builds={builds} />
 

@@ -25,6 +25,9 @@ export default function HandoffChain({ chain }) {
 
   const stage = chain[active];
   const progress = active / (chain.length - 1);
+  // With animations paused or reduced motion preferred, the rail and the
+  // stage panel change at once instead of sliding.
+  const move = reduce ? { duration: 0 } : { duration: 0.9, ease };
 
   return (
     <div>
@@ -34,12 +37,12 @@ export default function HandoffChain({ chain }) {
         <motion.div
           className="absolute bg-zapier hidden lg:block left-0 top-[12px] h-[3px] origin-left w-full"
           animate={{ scaleX: progress }}
-          transition={{ duration: 0.9, ease }}
+          transition={move}
         />
         <motion.div
           className="absolute bg-zapier lg:hidden left-[12px] top-0 w-[3px] origin-top h-full"
           animate={{ scaleY: progress }}
-          transition={{ duration: 0.9, ease }}
+          transition={move}
         />
 
         <ol className="relative grid grid-cols-1 lg:grid-cols-7 gap-y-1">
@@ -89,10 +92,10 @@ export default function HandoffChain({ chain }) {
         <AnimatePresence mode="wait">
           <motion.div
             key={stage.n}
-            initial={{ opacity: 0, y: 14 }}
+            initial={reduce ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.45, ease }}
+            exit={reduce ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0, y: -10 }}
+            transition={reduce ? { duration: 0 } : { duration: 0.45, ease }}
             className="md:col-span-12 grid grid-cols-1 md:grid-cols-12 gap-6"
           >
             <p className="md:col-span-5 font-serif text-4xl md:text-5xl leading-none tracking-tight">

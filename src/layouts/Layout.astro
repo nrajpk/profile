@@ -1,9 +1,10 @@
 ---
 import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
+import { Font } from 'astro:assets';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { nav, contact, skins, person } from '../data/site.js';
+import { nav, contact, skins, person, updated } from '../data/site.js';
 import { projects } from '../data/projects.js';
 import { education } from '../data/career.js';
 
@@ -11,19 +12,35 @@ const {
   title = `${person.name} | ${person.title}`,
   description = `${person.name}, ${person.title.toLowerCase()} in the UAE. ${person.summary}`,
   image = '/og.png',
+  jsonld = [],
 } = Astro.props;
 
 const site = Astro.site ?? new URL('https://www.nrajpk.com');
 const canonical = new URL(Astro.url.pathname, site).href;
 const ogImage = new URL(image, site).href;
 
-// Structured data on the pages that are about the person.
+// Structured data: one linked graph on every page. The WebSite and the Person
+// carry stable @ids, so a page's own entries (a case study's Article, its
+// breadcrumb) point at the same person. /about is the profile page.
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const personSchema = ['/', '/about', '/cv'].includes(path)
-  ? JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'Person',
+const personId = new URL('/#person', site).href;
+const websiteId = new URL('/#website', site).href;
+const graph = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': websiteId,
+      url: new URL('/', site).href,
       name: person.name,
+      inLanguage: 'en',
+      publisher: { '@id': personId },
+    },
+    {
+      '@type': 'Person',
+      '@id': personId,
+      name: person.name,
+      alternateName: 'nrajpk',
       jobTitle: person.title,
       description: person.summary,
       url: new URL('/', site).href,
@@ -32,9 +49,23 @@ const personSchema = ['/', '/about', '/cv'].includes(path)
       sameAs: [contact.linkedin],
       address: { '@type': 'PostalAddress', addressCountry: 'AE' },
       alumniOf: { '@type': 'CollegeOrUniversity', name: education.school },
+      knowsLanguage: 'en',
       knowsAbout: ['Growth engineering', 'Marketing operations', 'CRM workflows', 'Data pipelines', 'Paid acquisition', 'Analytics'],
-    })
-  : null;
+    },
+    ...(path === '/about'
+      ? [{
+          '@type': 'ProfilePage',
+          '@id': new URL('/about#profile', site).href,
+          url: canonical,
+          name: title,
+          mainEntity: { '@id': personId },
+          isPartOf: { '@id': websiteId },
+          dateModified: updated.iso,
+        }]
+      : []),
+    ...jsonld,
+  ],
+});
 
 const paletteGroups = [
   {
@@ -86,14 +117,13 @@ let optionId = 0;
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
-    {personSchema && <script type="application/ld+json" set:html={personSchema} />}
+    <script type="application/ld+json" set:html={graph} />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@400;700&display=swap"
-    />
+    <!-- Self-hosted faces. Only the upright text and display files are
+         preloaded; italics and the mono load when a page uses them. -->
+    <Font cssVariable="--font-instrument-sans" preload={[{ style: 'normal' }]} />
+    <Font cssVariable="--font-instrument-serif" preload={[{ style: 'normal' }]} />
+    <Font cssVariable="--font-jetbrains-mono" />
     <slot name="head" />
 
     <!-- Skin, motion and JS flags, applied before first paint and after every page swap.

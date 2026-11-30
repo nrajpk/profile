@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import useMotionOff from "./useMotionOff.js";
 import {
   Database,
   Play,
@@ -9,10 +10,14 @@ import {
   ArrowUpRight
 } from "lucide-react";
 
-/* ---------- Micro-demos (interactive toys, clearly labeled) ---------- */
+/* ---------- Micro-demos (interactive toys, clearly labeled) ----------
+   Each demo reads the site's motion switch: with animations paused or
+   reduced motion preferred, its changes land at once instead of sliding. */
+const still = { duration: 0 };
 
 const EnrichmentDemo = () => {
   const [active, setActive] = useState(false);
+  const off = useMotionOff();
 
   return (
     <div className="bg-stone-900 p-4 rounded-xl font-mono text-[11px] mt-4 border border-stone-800 text-stone-300">
@@ -38,9 +43,10 @@ const EnrichmentDemo = () => {
         <AnimatePresence>
           {active && (
             <motion.div
-              initial={{ opacity: 0, x: -5 }}
+              initial={off ? { opacity: 1, x: 0 } : { opacity: 0, x: -5 }}
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -5 }}
+              exit={off ? { opacity: 0, transition: still } : { opacity: 0, x: -5 }}
+              transition={off ? still : undefined}
               className="space-y-1 text-stone-300 border-l border-stone-700 pl-2 ml-1"
             >
               <p>&gt; Provider_A: no email found</p>
@@ -76,7 +82,9 @@ const SignalHarvesterDemo = () => (
   </div>
 );
 
-const RouterDemo = () => (
+const RouterDemo = () => {
+  const off = useMotionOff();
+  return (
   <div className="mt-4 p-4 bg-stone-900 rounded-xl border border-stone-800 text-xs text-stone-300">
     <div className="flex items-center gap-2 mb-3">
       <div className="px-1.5 py-0.5 bg-zapier-ink text-on-accent rounded">
@@ -88,25 +96,33 @@ const RouterDemo = () => (
       </span>
     </div>
     <div className="space-y-2">
-      <div className="h-1 w-full bg-stone-800 rounded-full overflow-hidden">
+      {/* The full-width track is what gets watched: a bar that starts at zero
+          size is never reported as in view. The bar grows by transform,
+          never by width, so no frame triggers layout. */}
+      <motion.div
+        className="h-1 w-full bg-stone-800 rounded-full overflow-hidden"
+        initial="waiting"
+        whileInView="routed"
+        viewport={{ once: true }}
+      >
         <motion.div
-          initial={{ width: 0 }}
-          whileInView={{ width: "74%" }}
-          viewport={{ once: true }}
-          transition={{ duration: 1.2 }}
-          className="h-full bg-zapier"
+          variants={{ waiting: { scaleX: off ? 1 : 0 }, routed: { scaleX: 1 } }}
+          transition={off ? still : { duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+          className="h-full w-[74%] bg-zapier origin-left"
         />
-      </div>
+      </motion.div>
       <div className="flex justify-between text-stone-300">
         <span>Lead parsed</span>
         <span>route: gcc</span>
       </div>
     </div>
   </div>
-);
+  );
+};
 
 const ScoringDemo = () => {
   const [active, setActive] = useState("score");
+  const off = useMotionOff();
 
   return (
     <div className="mt-4 p-4 bg-stone-50 rounded-xl border border-stone-200 text-xs">
@@ -129,9 +145,10 @@ const ScoringDemo = () => {
       <AnimatePresence mode="wait">
         <motion.div
           key={active}
-          initial={{ opacity: 0, y: 4 }}
+          initial={off ? { opacity: 1, y: 0 } : { opacity: 0, y: 4 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -4 }}
+          exit={off ? { opacity: 0, transition: still } : { opacity: 0, y: -4 }}
+          transition={off ? still : undefined}
         >
           {active === "score" ? (
             <code className="block font-mono text-[11px] text-stone-600 leading-relaxed">

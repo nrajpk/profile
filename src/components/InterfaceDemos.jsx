@@ -6,23 +6,29 @@ import { Eye, Crosshair, Focus, Activity } from "lucide-react";
 const ease = [0.16, 1, 0.3, 1];
 
 // --- 1. THE EYE MOTIF ---
-export const ArchitectEye = () => (
-  <div className="relative w-48 h-48 flex items-center justify-center" aria-hidden="true">
-    <div className="absolute inset-0 border border-stone-300 rounded-full" />
-    <div className="absolute inset-4 border border-stone-400 border-dashed rounded-full" />
-    <div className="absolute inset-10 border border-stone-200 rounded-full" />
-    <div className="absolute top-0 bottom-0 left-1/2 w-px bg-stone-200" />
-    <div className="absolute left-0 right-0 top-1/2 h-px bg-stone-200" />
+// The slow pulse is the only loop here. It stops, at rest, when the visitor
+// pauses animations or prefers reduced motion: framer-motion runs in JS, so
+// the site's CSS motion switch cannot reach it on its own.
+export const ArchitectEye = () => {
+  const off = useMotionOff();
+  return (
+    <div className="relative w-48 h-48 flex items-center justify-center" aria-hidden="true">
+      <div className="absolute inset-0 border border-stone-300 rounded-full" />
+      <div className="absolute inset-4 border border-stone-400 border-dashed rounded-full" />
+      <div className="absolute inset-10 border border-stone-200 rounded-full" />
+      <div className="absolute top-0 bottom-0 left-1/2 w-px bg-stone-200" />
+      <div className="absolute left-0 right-0 top-1/2 h-px bg-stone-200" />
 
-    <motion.div
-      animate={{ scale: [1, 1.1, 1] }}
-      transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-      className="relative z-10 bg-paper p-4 rounded-full border border-zapier/40 shadow-[0_10px_30px_-8px_color-mix(in_srgb,var(--color-zapier)_35%,transparent)]"
-    >
-      <Eye className="text-zapier w-10 h-10" />
-    </motion.div>
-  </div>
-);
+      <motion.div
+        animate={off ? { scale: 1 } : { scale: [1, 1.1, 1] }}
+        transition={off ? { duration: 0 } : { duration: 4, repeat: Infinity, ease: "easeInOut" }}
+        className="relative z-10 bg-paper p-4 rounded-full border border-zapier/40 shadow-[0_10px_30px_-8px_color-mix(in_srgb,var(--color-zapier)_35%,transparent)]"
+      >
+        <Eye className="text-zapier w-10 h-10" />
+      </motion.div>
+    </div>
+  );
+};
 
 // --- 2. ONE ASSET, EVERY PLACEMENT ---
 // A single composition re-cropped for each placement a campaign needs.

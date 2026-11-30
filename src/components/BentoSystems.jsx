@@ -80,6 +80,8 @@ export default function BentoSystems() {
   };
 
   const active = content[view];
+  // With animations paused or reduced motion preferred, swaps land at once.
+  const still = { duration: 0 };
 
   // Stats advance every 5s unless animations are paused, or the visitor is
   // pointing at or focused inside the panel.
@@ -119,10 +121,10 @@ export default function BentoSystems() {
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={view}
-                initial={{ opacity: 0, x: -20 }}
+                initial={off ? false : { opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: 10 }}
-                transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                exit={off ? { opacity: 0, transition: still } : { opacity: 0, x: 10 }}
+                transition={off ? still : { duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
               >
                 <h3 className="font-serif text-4xl md:text-5xl font-normal leading-[1.02] text-stone-900 tracking-tight max-w-xl">
                   {active.title}
@@ -157,9 +159,10 @@ export default function BentoSystems() {
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={`${view}-${statIndex}`}
-              initial={{ y: 20, opacity: 0 }}
+              initial={off ? false : { y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
-              exit={{ y: -20, opacity: 0 }}
+              exit={off ? { opacity: 0, transition: still } : { y: -20, opacity: 0 }}
+              transition={off ? still : undefined}
               className="h-full flex flex-col justify-between"
             >
               <div className="text-zapier">{active.stats[statIndex].icon}</div>
@@ -195,9 +198,10 @@ export default function BentoSystems() {
           <AnimatePresence mode="wait" initial={false}>
             <motion.span
               key={`${view}-${statIndex}-insight`}
-              initial={{ opacity: 0 }}
+              initial={off ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
+              exit={off ? { opacity: 0, transition: still } : { opacity: 0 }}
+              transition={off ? still : undefined}
               className="h-full flex flex-col justify-between"
             >
               <span className="flex justify-between items-center">

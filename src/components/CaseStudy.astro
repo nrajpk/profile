@@ -7,7 +7,7 @@ import Layout from '../layouts/Layout.astro';
 import ProjectCover from './ProjectCover.jsx';
 import ChainPosition from './ChainPosition.astro';
 import { projects } from '../data/projects.js';
-import { contact } from '../data/site.js';
+import { contact, updated } from '../data/site.js';
 
 const {
   slug,
@@ -31,11 +31,36 @@ const {
 
 const index = projects.findIndex((p) => p.slug === slug);
 const project = projects[index];
+
+// This case study's own entries in the site-wide graph (Layout.astro).
+const siteUrl = Astro.site ?? new URL('https://www.nrajpk.com');
+const pageUrl = new URL(Astro.url.pathname, siteUrl).href;
+const jsonld = [
+  {
+    '@type': 'Article',
+    '@id': `${pageUrl}#article`,
+    headline: project.title,
+    description,
+    url: pageUrl,
+    author: { '@id': new URL('/#person', siteUrl).href },
+    publisher: { '@id': new URL('/#person', siteUrl).href },
+    isPartOf: { '@id': new URL('/#website', siteUrl).href },
+    dateModified: updated.iso,
+    inLanguage: 'en',
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Work', item: new URL('/work', siteUrl).href },
+      { '@type': 'ListItem', position: 2, name: project.title, item: pageUrl },
+    ],
+  },
+];
 const next = projects[(index + 1) % projects.length];
 const arrow = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>';
 ---
 
-<Layout title={title} description={description}>
+<Layout title={title} description={description} jsonld={jsonld}>
   <main id="main" class="overflow-x-clip">
     <article>
       <header class="max-w-7xl mx-auto px-5 md:px-8 pt-32 md:pt-44 pb-12 md:pb-16">

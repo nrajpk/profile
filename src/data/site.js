@@ -30,3 +30,6 @@ export const skins = [
   { id: 'ink', name: 'Ink', swatch: '#141210' },
   { id: 'blueprint', name: 'Blueprint', swatch: '#0B2545' },
 ];
+
+// The last substantive update, used as dateModified in the structured data.
+export const updated = { iso: '2026-11-30', label: 'November 2026' };

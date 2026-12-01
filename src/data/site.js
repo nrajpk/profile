@@ -21,7 +21,8 @@ export const cvIntro = {
   ],
 };
 
-// The downloadable CV, rendered from /cv by `npm run cv:pdf`.
+// The downloadable CV, rendered from /profile by `npm run cv:pdf` into
+// private/ and served only through the download form (/api/profile-pdf).
 export const cvPdf = `${person.name.replace(/\s+/g, '-')}-CV.pdf`;
 
 export const nav = [
@@ -30,7 +31,7 @@ export const nav = [
   { name: 'Lab', href: '/lab', note: 'Production patterns, rebuilt in the open' },
   { name: 'Interface', href: '/interface', note: 'Visual trust, engineered for action' },
   { name: 'About', href: '/about', note: 'A marketing path with a technical base' },
-  { name: 'CV', href: '/cv', note: 'Two pages, printable' },
+  { name: 'Profile', href: '/profile', note: 'The CV, two pages' },
 ];
 
 export const contact = {

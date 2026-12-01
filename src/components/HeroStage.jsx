@@ -93,8 +93,8 @@ export default function HeroStage({ name, title, location, builds = 21 }) {
           >
             See the built work <ArrowUpRight size={16} aria-hidden="true" />
           </a>
-          <a href="/cv" className="link-arrow">
-            Read the CV <ArrowUpRight size={14} aria-hidden="true" />
+          <a href="/profile" className="link-arrow">
+            View profile <ArrowUpRight size={14} aria-hidden="true" />
           </a>
         </div>
       </div>
